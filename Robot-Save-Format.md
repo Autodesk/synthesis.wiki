@@ -1,0 +1,68 @@
+The new robot save format will use a single .robot file.
+It will embed [.stl](https://en.wikipedia.org/wiki/STL_(file_format)) data in a custom file format that will also keep track of joints. Support for colors may or may not be added.
+
+This is how the file will save data:
+
+    //header for file
+    80 btyes  :  ASCII   -  header
+    4 bytes   :  Uint32  -  number of parts
+    
+    //repeating .stl part meshes
+    4 bytes   :  Uint32  -  id for .stl
+    80 bytes  :  ASCII   -  .stl header
+    4 bytes   :  Uint32  -  number of facets
+    //repeating for each facet of the .stl
+    4 bytes   :  float   -  normal x
+    4 bytes   :  float   -  normal y
+    4 bytes   :  float   -  normal z
+    4 bytes   :  float   -  point 1 x
+    4 bytes   :  float   -  point 1 y
+    4 bytes   :  float   -  point 1 z
+    4 bytes   :  float   -  point 2 x
+    4 bytes   :  float   -  point 2 y
+    4 bytes   :  float   -  point 2 z
+    4 bytes   :  float   -  point 3 x
+    4 bytes   :  float   -  point 3 y
+    4 bytes   :  float   -  point 3 z
+    2 bytes   :  Uint16  -  attribute data //this is where color is saved for the .stl see note about color below
+    
+    //joint data
+    4 bytes   :  Uint32  -  number of joints
+    
+    //for each rotational joint:
+    2 bytes   :  boolean -  show that joint is a rotational joint //using too much memory for a boolean in case there are more joint types added
+    4 bytes   :  Uint32  -  parent part id
+    4 bytes   :  Uint32  -  child part id
+    4 bytes   :  float   -  vector normal to the plane of rotation x
+    4 bytes   :  float   -  vector normal to the plane of rotation y
+    4 bytes   :  float   -  vector normal to the plane of rotation z
+    4 bytes   :  float   -  point of axis x
+    4 bytes   :  float   -  point of axis y
+    4 bytes   :  float   -  point of axis z
+    4 bytes   :  float   -  degree of freedom clockwise
+    4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
+    4 bytes   :  float   -  power of the motor attached to the joint
+    4 bytes   :  float   -  friction of the joint
+
+    //for each linear joint:
+    2 bytes   :  boolean -  show that joint is a linear joint
+    4 bytes   :  Uint32  -  parent part id
+    4 bytes   :  Uint32  -  child part id
+    4 bytes   :  float   -  vector parallel to the movement x
+    4 bytes   :  float   -  vector parallel to the movement y
+    4 bytes   :  float   -  vector parallel to the movement z
+    4 bytes   :  float   -  point of connection x
+    4 bytes   :  float   -  point of connection y
+    4 bytes   :  float   -  point of connection z
+    4 bytes   :  float   -  cm of freedom in the direction of the defining vector
+    4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
+    4 bytes   :  float   -  power of the motor attached to the joint
+    4 bytes   :  float   -  friction of the joint
+
+Color: color is saved as 2 bytes, but the data that is important is the bits.
+ - Bits 0-4 encode the red.
+ - Bits 5-9 encode the green.
+ - Bits 10-14 encode the blue.
+ - Bit 16 is a boolean saying weather this color should override the part's default color.
+
+That is standard to all inventor .stl exports, However, because inventor does not save a default color, bit 16 will be used to save whether or not that triangle is part of the bumper for automatic color changes.

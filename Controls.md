@@ -1,0 +1,4 @@
+#####```public static KeyCode``` GetKeyFormString (string userInput)
+In order for Unity to recognize input, the user has to press a keyboard button that corresponds to a KeyCode. This actually makes it harder for the user to select custom keys. For example, what if you want to set the F key to forward? In order for that to happen, you will need to use: Input.GetKey(KeyCode.F) (Sadly, you can't use Input.GetKey("F") without first setting it up in the input manager first, which would require user input and a GUI because you can't access the input manager via script) We have to use KeyCode.GetKey(KeyCode.F). 
+
+Simple enought right? No. You can't put Input.GetKey(KeyCode."F") (or whatever key the user wants to use), because KeyCode.F is its own object (all compatible keyboard commands are). This is where the following function comes in.

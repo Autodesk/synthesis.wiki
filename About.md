@@ -1,0 +1,3 @@
+The purpose of the Unity project is to provide an accurate and useful simulation of FRC robots in their fields. It is important that the physics in this project are realistic enough so that users are able to benefit by practicing with driving their robot, testing if a certain design works, forming a strategy, or testing if their code works.
+
+The aim of the project currently is to fix the current bugs with this simulator and improve physics to make the simulator more realistic and useful.
