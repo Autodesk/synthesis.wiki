@@ -1,6 +1,6 @@
 ##Emulator
 ####Unity4 (current build)
-* [README](Autodesk/synthesis/)
+* [README](../README.md)
    * asd
 
 ####Unity 5 & Bullet (Research)
