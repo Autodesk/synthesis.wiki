@@ -31,7 +31,7 @@
 * [OpenTK](OpenTK)
 
 ####OpenTK & Bullet (Research)
-* a
+* Currently still in early development
 
 ##Engine
 * a
