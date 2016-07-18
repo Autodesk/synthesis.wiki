@@ -17,14 +17,12 @@
 * [MathfExensions](MathfExtensions)
 * [Overlaywindow](OverlayWindow)
 * [Setup](Setup)
-* [Technical Documentation](Technical-Documentation)
 * [TextWindow](TextWindow)
 * [Unity Field Definition](Unity-Field-Definition)
 * [UnityPacket](UnityPacket)
 * [UnityRigidNode](UnityRigidNode)
 * [UserMessageManager](UserMessageManager)
 * [Using the Simulator](Using-the-Simulator)
-* [Wiki Format](Wiki-Format)
 
 ####Unity 5 & Bullet (Research)
 * a
