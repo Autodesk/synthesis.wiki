@@ -21,6 +21,7 @@ made on how to achieve this properly:
 
 ![Directory Structure](https://cloud.githubusercontent.com/assets/6741771/16957957/6859e954-4d93-11e6-8bed-1600c7729331.png)
 
+
 ##Git Workflow:
 
 Our community is very important to us, as an Autodesk product we want to appeal to developers to modify our product and create something unique that can be contributed to a better product that will ultimately help the community of FIRST Robotics.
