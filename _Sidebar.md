@@ -39,7 +39,7 @@
 * [BXDA Binary Mesh Format](BXDA-Binary-Mesh-Format)
 * [The BXD File Formats (Very-Rough-Draft)](The-BXD-File-Formats-(Very-Rough-Draft))
 * [BXDA Next](BXDA-Next)
-* [BXDF Field Properties Format(Outdated Binary Format)](BXDF-Field-Properties-(Outdated-Binary-Format))
+* [BXDF Field Properties Format(Outdated Binary Format)](BXDF-Field-Properties-Format-(Outdated-Binary-Format))
 * [BXDJ Binary Skeleton Format(Outdated)](BXDJ-Binary-Skeleton-Format-(Outdated))
 * [BXDM Material Library Format](BXDM-Material-Library-Format)
 * [Field Exporter Documentation](Field-Exporter-Documentation)
