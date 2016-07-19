@@ -1,1 +1,0 @@
-![A class diagram of the Object Model](https://git.autodesk.com/searsa/Aardvark/raw/gh-pages/ClassDiagram.png)
