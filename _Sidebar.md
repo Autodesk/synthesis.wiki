@@ -49,12 +49,15 @@
 * [New XML Based BXDF File Format](New-XML-Based-BXDF-File-Format)
 * [New XML Based BXDJ File Format](New-XML-Based-BXDJ-File-Format)
 * [The BXD File Formats (Very Rough Draft)](The-BXD-File-Formats-(Very-Rough-Draft))
-* [The Object Model](The-Object-Model)
 * [UTF 8 String Structure](UTF-8-String-Structure)
+
+####Exporter Addin Research
+* [Home]
+* [Robot Save Format](Robot-Save-Format)
+* [Save Formats](Save-Formats)
 
 
 ##Emulator
-* a
 * a
 * a
 * a
