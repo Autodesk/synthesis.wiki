@@ -19,7 +19,7 @@ built executables.
 Below are some examples I
 made on how to achieve this properly:
 
-![Directory Structure](https://cloud.githubusercontent.com/assets/6741771/16957957/6859e954-4d93-11e6-8bed-1600c7729331.png)
+![Directory Structure](https://cloud.githubusercontent.com/assets/6741771/16959078/360a5042-4d98-11e6-904b-bf5f636f2430.png)
 
 
 ##Git Workflow:
