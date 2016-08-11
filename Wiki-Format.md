@@ -1,31 +1,31 @@
-<a name="top"></a>
-Here is a short description of this file/group of files that _briefly_ explains its use.
+#Wiki Formatting for those who choose to change it
 
-* [Class](#Class)
-  1. [exampleFunction()](#exampleFunction)
-  2. [Function2()](#function2)
+## Custom menu bar includes the different sections
+*Exporters
+  * Robot / field
+  * R & D
+  * Libs
 
-<a name="Class"></a>
-Class
----
-<a name="exampleFunction"></a>
-#####```public static bool``` exampleFunction()
-Short description of what this function does and what it returns/why.
- * Parameters:
-  * ```int``` foo: Brief description of first parameter
-  * ```MyClass``` bar: Brief description of second parameter
+*Engine
+  * Unity 4
+  * Unity 5
+  * R & D
 
- * Step by step:
-  * Walkthrough of code
+*Code Emulation
+  * HEL
+  * Qemu
+  * Fake-WPILib
 
-```c#
-foo += 4;
-return bar((MyClass)foo);
-```
-* Optional code snippets with explanations
+## READMEs
 
-Used in [foobar()](), [merfoo()]()
+Should be included in every directory which should follow the format of short description and then build information. (VS version, langauge, libs... etc)
 
-***
-  
-[Back to top ↑](#top)
+##Commits
+
+Properly name your commit in a short line that will inform the user on the small change you made to the code and try to keep it appropriate.
+
+    Good example: Fixed problem with try catch not returning exception.
+
+    Bad example: Actually RIP HEL
+
+![commitmeme](https://cloud.githubusercontent.com/assets/6741771/17594217/557d9aa8-5f9d-11e6-9c91-23a88c113f3a.jpg) 
