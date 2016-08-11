@@ -1,17 +1,17 @@
 #Wiki Formatting for those who choose to change it
 
 ## Custom menu bar includes the different sections
-*Exporters
+* Exporters
   * Robot / field
   * R & D
   * Libs
 
-*Engine
+* Engine
   * Unity 4
   * Unity 5
   * R & D
 
-*Code Emulation
+* Code Emulation
   * HEL
   * Qemu
   * Fake-WPILib
