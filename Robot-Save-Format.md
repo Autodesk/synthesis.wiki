@@ -4,7 +4,16 @@ It will embed [.stl](https://en.wikipedia.org/wiki/STL_(file_format)) data in a 
 This is how the file will save data:
 
     //header for file
-    80 btyes  :  ASCII   -  header
+    80 bytes  :  ASCII   -  header containing version number and any other relevant data
+    
+    //embedded image
+    4 bytes   :  Uint32  -  id of the section (0 for image)
+    4 bytes   :  Uint32  -  number of bytes in the section
+    X bytes   :  ?????   -  image data
+    
+    //header for .stl section
+    4 bytes   :  Uint32  -  id of the section (1 for .stl data)
+    4 bytes   :  Uint32  -  number of bytes in the section
     4 bytes   :  Uint32  -  number of parts
     
     //repeating .stl part meshes
@@ -27,37 +36,51 @@ This is how the file will save data:
     2 bytes   :  Uint16  -  attribute data //this is where color is saved for the .stl see note about color below
     
     //joint data
+    4 bytes   :  Uint32  -  id of the section (2 for joint data)
+    4 bytes   :  Uint32  -  number of bytes in the section
     4 bytes   :  Uint32  -  number of joints
     
     //for each rotational joint:
-    2 bytes   :  boolean -  show that joint is a rotational joint //using too much memory for a boolean in case there are more joint types added
+    2 bytes   :  UInt16  -  show that joint is a rotational joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
-    4 bytes   :  float   -  vector normal to the plane of rotation x
-    4 bytes   :  float   -  vector normal to the plane of rotation y
-    4 bytes   :  float   -  vector normal to the plane of rotation z
+    4 bytes   :  float   -  x of vector normal to the plane of rotation
+    4 bytes   :  float   -  y of vector normal to the plane of rotation
+    4 bytes   :  float   -  z of vector normal to the plane of rotation
     4 bytes   :  float   -  point of axis x
     4 bytes   :  float   -  point of axis y
     4 bytes   :  float   -  point of axis z
     4 bytes   :  float   -  degree of freedom clockwise
     4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
-    4 bytes   :  float   -  power of the motor attached to the joint
+    4 bytes   :  float   -  speed of the motor attached to the joint
+    4 bytes   :  float   -  torque of the motor attached to the joint
     4 bytes   :  float   -  friction of the joint
 
     //for each linear joint:
-    2 bytes   :  boolean -  show that joint is a linear joint
+    2 bytes   :  UInt16  -  show that joint is a linear joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
-    4 bytes   :  float   -  vector parallel to the movement x
-    4 bytes   :  float   -  vector parallel to the movement y
-    4 bytes   :  float   -  vector parallel to the movement z
+    4 bytes   :  float   -  x of vector parallel to the movement
+    4 bytes   :  float   -  y of vector parallel to the movement
+    4 bytes   :  float   -  z of vector parallel to the movement
     4 bytes   :  float   -  point of connection x
     4 bytes   :  float   -  point of connection y
     4 bytes   :  float   -  point of connection z
     4 bytes   :  float   -  cm of freedom in the direction of the defining vector
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
-    4 bytes   :  float   -  power of the motor attached to the joint
+    4 bytes   :  float   -  speed of the motor attached to the joint
+    4 bytes   :  float   -  torque of the motor attached to the joint
     4 bytes   :  float   -  friction of the joint
+    
+    //special attributes
+    4 bytes   :  Uint32  -  id of the section (3 for special attribute data)
+    4 bytes   :  Uint32  -  number of bytes in the section
+    4 bytes   :  UInt32  -  number of special attributes
+    
+    //for each special attribute
+    4 bytes   :  UInt32  -  id of the .stl that this attribute applies to
+    2 bytes   :  UInt16  -  type of attribute being stored
+    //the format of attribute data varies.
 
 Color: color is saved as 2 bytes, but the data that is important is the bits.
  - Bits 0-4 encode the red.
