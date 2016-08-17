@@ -17,11 +17,11 @@ This is how the file will save data:
     4 bytes   :  Uint32  -  number of parts
     
     //repeating .stl part meshes and extra data
+    4 bytes   :  Uint32  -  id for .stl    
     4 bytes   :  float   -  vector of local origin relative to global origin x
     4 bytes   :  float   -  vector of local origin relative to global origin y
     4 bytes   :  float   -  vector of local origin relative to global origin z
     //.stl part mesh
-    4 bytes   :  Uint32  -  id for .stl
     80 bytes  :  ASCII   -  .stl header
     4 bytes   :  Uint32  -  number of facets
     //repeating for each facet of the .stl
