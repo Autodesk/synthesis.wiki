@@ -16,7 +16,11 @@ This is how the file will save data:
     4 bytes   :  Uint32  -  number of bytes in the section
     4 bytes   :  Uint32  -  number of parts
     
-    //repeating .stl part meshes
+    //repeating .stl part meshes and extra data
+    4 bytes   :  float   -  vector of local origin relative to global origin x
+    4 bytes   :  float   -  vector of local origin relative to global origin y
+    4 bytes   :  float   -  vector of local origin relative to global origin z
+    //.stl part mesh
     4 bytes   :  Uint32  -  id for .stl
     80 bytes  :  ASCII   -  .stl header
     4 bytes   :  Uint32  -  number of facets
@@ -47,9 +51,9 @@ This is how the file will save data:
     4 bytes   :  float   -  x of vector normal to the plane of rotation
     4 bytes   :  float   -  y of vector normal to the plane of rotation
     4 bytes   :  float   -  z of vector normal to the plane of rotation
-    4 bytes   :  float   -  point of axis x
-    4 bytes   :  float   -  point of axis y
-    4 bytes   :  float   -  point of axis z
+    4 bytes   :  float   -  point of axis x relative to parent part
+    4 bytes   :  float   -  point of axis y relative to parent part
+    4 bytes   :  float   -  point of axis z relative to parent part
     4 bytes   :  float   -  degree of freedom clockwise
     4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
     4 bytes   :  float   -  speed of the motor attached to the joint
@@ -63,9 +67,9 @@ This is how the file will save data:
     4 bytes   :  float   -  x of vector parallel to the movement
     4 bytes   :  float   -  y of vector parallel to the movement
     4 bytes   :  float   -  z of vector parallel to the movement
-    4 bytes   :  float   -  point of connection x
-    4 bytes   :  float   -  point of connection y
-    4 bytes   :  float   -  point of connection z
+    4 bytes   :  float   -  point of connection x relative to parent part
+    4 bytes   :  float   -  point of connection y relative to parent part
+    4 bytes   :  float   -  point of connection z relative to parent part
     4 bytes   :  float   -  cm of freedom in the direction of the defining vector
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
     4 bytes   :  float   -  speed of the motor attached to the joint
@@ -87,5 +91,9 @@ Color: color is saved as 2 bytes, but the data that is important is the bits.
  - Bits 5-9 encode the green.
  - Bits 10-14 encode the blue.
  - Bit 16 is a boolean saying weather this color should override the part's default color.
+
+Backwards compatibility: the section ids and the number of bytes per section allow the program to always know what the bytes it is reading are part of. If the reader comes across a id it does not recognize it will skip that number of bytes, allowing for backwards compatibility.
+
+Number of bytes in a section: normally stored as a Uint32, however if a 0 byte is read, the reader will assume that the next 8 bytes represent a long. This is in case the number of bytes would overflow a Uint32.
 
 That is standard to all inventor .stl exports, However, because inventor does not save a default color, bit 16 will be used to save whether or not that triangle is part of the bumper for automatic color changes.
