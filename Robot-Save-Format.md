@@ -73,10 +73,7 @@ Joint data:
     4 bytes   :  float   -  point of axis z relative to parent part
     4 bytes   :  float   -  degree of freedom clockwise
     4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
-    4 bytes   :  float   -  speed of the motor attached to the joint
-    4 bytes   :  float   -  torque of the motor attached to the joint
-    4 bytes   :  float   -  friction of the joint
-
+    
     //for each linear joint:
     2 bytes   :  UInt16  -  show that joint is a linear joint
     4 bytes   :  Uint32  -  parent part id
@@ -89,9 +86,6 @@ Joint data:
     4 bytes   :  float   -  point of connection z relative to parent part
     4 bytes   :  float   -  cm of freedom in the direction of the defining vector
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
-    4 bytes   :  float   -  speed of the motor attached to the joint
-    4 bytes   :  float   -  torque of the motor attached to the joint
-    4 bytes   :  float   -  friction of the joint
 
 
 Special attribute for the joints referenced by id:
@@ -102,6 +96,19 @@ Special attribute for the joints referenced by id:
     4 bytes   :  UInt32  -  id of the joint that this attribute applies to
     2 bytes   :  UInt16  -  type of attribute being stored
     //the format of attribute data varies.
+    
+    //for friction
+    4 bytes   :  float   -  friction of the joint
+    
+    //for motors
+    4 bytes   :  float   -  speed of the motor attached to the joint
+    4 bytes   :  float   -  torque of the motor attached to the joint
+    
+    //for springs
+    4 bytes   :  float   -  resting position of the spring relative to the joint origin
+    4 bytes   :  float   -  spring coefficient
+    4 bytes   :  Uint32  -  type of spring
+
 
 Color: color is saved as 2 bytes, but the data that is important is the bits.
  - Bits 0-4 encode the red.
