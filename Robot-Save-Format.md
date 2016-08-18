@@ -98,7 +98,7 @@ Special attribute for the joints referenced by id:
     //the format of attribute data varies.
     
     //for friction
-    4 bytes   :  float   -  friction of the joint
+    4 bytes   :  float   -  friction coefficient of the joint
     
     //for motors
     4 bytes   :  float   -  speed of the motor attached to the joint
