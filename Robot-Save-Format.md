@@ -76,7 +76,7 @@ This is how the file will save data:
     4 bytes   :  float   -  torque of the motor attached to the joint
     4 bytes   :  float   -  friction of the joint
     
-    //special attributes
+    //special .stl attributes
     4 bytes   :  Uint32  -  id of the section (3 for special attribute data)
     4 bytes   :  Uint32  -  number of bytes in the section
     4 bytes   :  UInt32  -  number of special attributes
