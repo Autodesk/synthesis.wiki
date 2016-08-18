@@ -25,9 +25,11 @@ Embedded .stl data with extra data for assembly position:
     
     //repeating .stl part meshes and extra data
     4 bytes   :  Uint32  -  id for the .stl mesh
-    4 bytes   :  float   -  vector of local origin relative to global origin x
-    4 bytes   :  float   -  vector of local origin relative to global origin y
-    4 bytes   :  float   -  vector of local origin relative to global origin z
+    4 bytes   :  float   -  [0, 0] of the transformation 4x4 matrix of the part origin and assembly origin
+    .
+    . //all of the 14 other floats
+    .
+    4 bytes   :  float   -  [3, 3] of the transformation 4x4 matrix4 of the part origin and assembly origin
     //.stl part mesh
     80 bytes  :  ASCII   -  .stl header
     4 bytes   :  Uint32  -  number of facets
