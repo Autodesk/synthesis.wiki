@@ -5,7 +5,9 @@ The .robot file will save data in a modular format beginning with a header:
 
     80 bytes  :  ASCII   -  header containing version number and any other relevant data
 
+
 Each modular section of the file will be headed with this section:
+
 
     4 bytes   :  Uint32  -  id of the section
     4 bytes   :  Uint32  -  number of bytes in the section
@@ -15,6 +17,7 @@ Here are the different sections that can exist in the file:
 Embedded bitmap image:
 
     X bytes   :  ?????   -  image data
+
 
 Embedded .stl data with extra data for assembly position:
 
@@ -43,15 +46,16 @@ Embedded .stl data with extra data for assembly position:
     4 bytes   :  float   -  point 3 z
     2 bytes   :  Uint16  -  attribute data //this is where color is saved for the .stl see note about color below
 
-Special attribute data for the .stl referenced by id
 
-    //special .stl attributes
+Special attribute data for the .stl referenced by id:
+
     4 bytes   :  UInt32  -  number of special attributes
     
     //for each special attribute
     4 bytes   :  UInt32  -  id of the .stl that this attribute applies to
     2 bytes   :  UInt16  -  type of attribute being stored
     //the format of attribute data varies.
+
 
 Joint data:
 
@@ -89,6 +93,15 @@ Joint data:
     4 bytes   :  float   -  torque of the motor attached to the joint
     4 bytes   :  float   -  friction of the joint
 
+
+Special attribute for the joints referenced by id:
+
+    4 bytes   :  UInt32  -  number of special attributes
+    
+    //for each special attribute
+    4 bytes   :  UInt32  -  id of the joint that this attribute applies to
+    2 bytes   :  UInt16  -  type of attribute being stored
+    //the format of attribute data varies.
 
 Color: color is saved as 2 bytes, but the data that is important is the bits.
  - Bits 0-4 encode the red.
