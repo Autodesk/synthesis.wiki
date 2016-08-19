@@ -19,7 +19,7 @@ Embedded bitmap image:
     X bytes   :  ?????   -  image data
 
 Embedded Field Type data:
-`
+``
 //Header for each property set
 TBT - id for property set
 4 bytes   :  UInt32  - number of field elements in property set
@@ -31,7 +31,7 @@ TBT - id for property set
 2 bytes   :  boolean -  shows if it is box collider
 2 bytes   :  boolean -  shows if it is sphere collider
 2 bytes   :  boolean -  shows if it is mesh collider
-`
+``
 Embedded .stl data with extra data for assembly position:
 
     4 bytes   :  Uint32  -  number of .stl meshes
