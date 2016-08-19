@@ -3,7 +3,10 @@ It will embed [.stl](https://en.wikipedia.org/wiki/STL_(file_format)) data in a 
 
 The .robot file will save data in a modular format beginning with a header:
 
-    80 bytes  :  ASCII   -  header containing version number and any other relevant data
+    1 bytes  :  uint8  -  major version number
+    1 bytes  :  uint8  -  minor version number
+    1 bytes  :  uint8  -  patch version number
+    1 bytes  :  uint8  -  internal version number
 
 
 Each modular section of the file will be headed with this section:
