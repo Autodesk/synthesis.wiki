@@ -9,6 +9,11 @@ The .robot file will save data in a modular format beginning with a header:
 Each modular section of the file will be headed with this section:
 
 
+    //ids are as follows:for image :0000
+    //for .stl : 0001
+    //for .stl attributes : 0002
+    //for joints : 0003
+    //for joint attributes : 0004
     4 bytes   :  Uint32  -  id of the section
     4 bytes   :  Uint32  -  number of bytes in the section
 
@@ -64,7 +69,7 @@ Joint data:
     4 bytes   :  Uint32  -  number of joints
     
     //for each rotational joint:
-    2 bytes   :  UInt16  -  show that joint is a rotational joint
+    2 bytes   :  UInt16  -  show that joint is a rotational joint //0000 is the id for rotational joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
     4 bytes   :  float   -  x of vector normal to the plane of rotation
@@ -77,7 +82,7 @@ Joint data:
     4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
     
     //for each linear joint:
-    2 bytes   :  UInt16  -  show that joint is a linear joint
+    2 bytes   :  UInt16  -  show that joint is a linear joint //0001 is the id for linear joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
     4 bytes   :  float   -  x of vector parallel to the movement
@@ -97,6 +102,11 @@ Special attribute for the joints referenced by id:
     //for each special attribute
     4 bytes   :  UInt32  -  id of the joint that this attribute applies to
     2 bytes   :  UInt16  -  type of attribute being stored
+    //attribute type ids are as follows:
+    //friction : 0000
+    //motor: 0001
+    //spring: 0002
+    
     //the format of attribute data varies.
     
     //for friction
