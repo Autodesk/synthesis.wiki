@@ -3,7 +3,7 @@
 * [Project details and build instructions](https://github.com/Autodesk/synthesis/wiki/Project-Details-and-Build-Instructions)
 * [Individual Files](https://github.com/Autodesk/synthesis/wiki/Individual-Files)
   * [GameFeatures](https://github.com/Autodesk/synthesis/wiki/GameFeatures)
-    * Controls
+    * [Controls](https://github.com/Autodesk/synthesis/wiki/GameFeatures-Controls)
     * DriveJoints
     * FileSelector
   * Graphics
