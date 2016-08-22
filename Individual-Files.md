@@ -1,6 +1,6 @@
 * [Home](https://github.com/Autodesk/synthesis/wiki/Bullet-OpenTK-Simulation-Documentation-2016)
   * Individual Files
-    * GameFeatures
+    * [GameFeatures](https://github.com/Autodesk/synthesis/wiki/GameFeatures)
       * Controls
       * DriveJoints
       * FileSelector
