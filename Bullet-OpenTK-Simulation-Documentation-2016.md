@@ -1,6 +1,6 @@
 # Home Page
 * [Of Bullet and Unity](https://github.com/Autodesk/synthesis/wiki/Of-Bullet-and-Unity)
-* Project details and build instructions
+* [Project details and build instructions](https://github.com/Autodesk/synthesis/wiki/Project-Details-and-Build-Instructions)
 * Individual Files
   * GameFeatures
     * Controls
