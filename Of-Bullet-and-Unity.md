@@ -1,3 +1,6 @@
+* Home
+  * Of Bullet and Unity
+
 The unity project can, and has been, heavily referenced in the development of this project, as you will see if you look through both projects. The general architecture of both projects is similar, with differences only at the top and bottom of the composition hierarchy.
 
 The difference at the top exists because unity runs in its own game engine, while ours is its own special snowflake. All of the tick, input, camera, and drawing logic is done ourselves. This doesn’t exist in the unity project because the unity environment hides this layer.
