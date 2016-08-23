@@ -1,4 +1,4 @@
-# WPILie (new WPI Libraries)
+# WPILie (old WPI Libraries)
 
 ## What is it?
 The WPILie is a re-implementation of the WPI Library files so that we do not have to use the FPGA and instead of actually transmitting packets we will instead share data within the native programs and not over a network protocol like UDP and saving it to FPGA RAM. We need this in order to simplify everything and to fully implement this well. We have chosen to focus on this instead of rewriting the old WPI Libraries because this will be more time efficient and it will work towards our development of a new simulator.
