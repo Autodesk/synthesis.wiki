@@ -110,6 +110,7 @@ Special attribute for the joints referenced by id:
     //friction : 0000
     //motor: 0001
     //spring: 0002
+    //
     
     //the format of attribute data varies.
     
@@ -117,12 +118,15 @@ Special attribute for the joints referenced by id:
     4 bytes   :  float   -  friction coefficient of the joint
     
     //for motors
+    2 bytes   :  ushort   -  enumerator of motor types:  0 - NoDriver, 1 - Motor, 2 - Servo, 3 - BumperPnuematic, 4 -  RelayPneumatic, 5 - WormScrew, 6 - DualMotor, 7 - Elevator
+
+
     4 bytes   :  float   -  speed of the motor attached to the joint
     4 bytes   :  float   -  torque of the motor attached to the joint
     
     //for springs
     4 bytes   :  float   -  resting position of the spring relative to the joint origin
-    4 bytes   :  float   -  spring coefficient
+    4 bytes   :  float   -  spring 
     4 bytes   :  Uint32  -  type of spring
 
 
