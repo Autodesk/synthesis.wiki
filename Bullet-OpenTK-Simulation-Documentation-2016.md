@@ -1,5 +1,5 @@
 # Contents
-* Of Bullet and Unity
+* Bullet and Unity
 * Project details and build instructions
 * Individual Files
   * GameFeatures
