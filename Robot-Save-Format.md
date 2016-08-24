@@ -99,15 +99,18 @@ Joint data:
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
 
 
-Special attribute for the joints referenced by id:
-
-    4 bytes   :  UInt32  -  number of special attributes
+Properties of the joint, referenced by ID:
     
-    //for each special attribute
+    //for each joint
     4 bytes   :  UInt32  -  id of the joint that this attribute applies to
     2 bytes   :  UInt16  -  type of attribute being stored
+    Color: color is saved as 2 bytes:
+     - Bits 0-4 encode the red.
+     - Bits 5-9 encode the green.
+     - Bits 10-14 encode the blue.
+     - Bit 16 is a boolean saying weather this color should override the part's default color.
     //attribute type ids are as follows, with their attributes:
- 
+
     //Property enumerator translations
     //Wheel = 0 - not a wheel, 1 - normal, 2 - Omni, 3 - Mecanum
     //Friction = 0 - None, 1 - High, 2 - Medium, 3 - Low
@@ -212,11 +215,7 @@ Special attribute for the joints referenced by id:
     4 bytes : float - Input Gear
     4 bytes : float - Output Gear
 
-Color: color is saved as 2 bytes, but the data that is important is the bits.
- - Bits 0-4 encode the red.
- - Bits 5-9 encode the green.
- - Bits 10-14 encode the blue.
- - Bit 16 is a boolean saying weather this color should override the part's default color.
+
 
 Backwards compatibility: the section ids and the number of bytes per section allow the program to always know what the bytes it is reading are part of. If the reader comes across a id it does not recognize it will skip that number of bytes, allowing for backwards compatibility.
 
