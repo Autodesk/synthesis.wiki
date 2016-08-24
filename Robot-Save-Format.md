@@ -135,8 +135,6 @@ Properties of the joint, referenced by ID:
     
     2 bytes : Ufloat - InputGear
     2 bytes : Ufloat - OutputGear
-    1 byte  : boolean - Has Joint Limits
-    1 byte  : boolean - Is Drive Wheel
 
     Servo //0002
     2 bytes : float - CAN port
