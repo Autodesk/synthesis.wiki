@@ -130,7 +130,6 @@ Properties of the joint, referenced by ID:
     2 bytes : UInt16 - Friction 
     
     1 byte  : boolean - Is drive wheel
-    //If is a drive wheel
     2 bytes : UInt16 - Wheel 
     
     2 bytes : Ufloat - InputGear
@@ -184,10 +183,11 @@ Properties of the joint, referenced by ID:
     //if has joint limits
     2 bytes : UInt16 - Friction 
     
+    1 byte : boolean - Is Drive Wheel
     2 bytes : UInt 16 - Wheel
     4 bytes : float - Input Gear
     4 bytes : float - Output Gear
-    1 byte : boolean - Is Drive Wheel
+
 
     Elevator //0007
     1 byte : boolean - Is PWM or CAN
