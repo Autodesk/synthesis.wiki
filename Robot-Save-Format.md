@@ -106,29 +106,111 @@ Special attribute for the joints referenced by id:
     //for each special attribute
     4 bytes   :  UInt32  -  id of the joint that this attribute applies to
     2 bytes   :  UInt16  -  type of attribute being stored
-    //attribute type ids are as follows:
-    //friction : 0000
-    //motor: 0001
-    //spring: 0002
-    //
-    
-    //the format of attribute data varies.
-    
-    //for friction
-    4 bytes   :  float   -  friction coefficient of the joint
-    
-    //for motors
-    2 bytes   :  ushort   -  enumerator of motor types:  0 - NoDriver, 1 - Motor, 2 - Servo, 3 - BumperPnuematic, 4 -  RelayPneumatic, 5 - WormScrew, 6 - DualMotor, 7 - Elevator
+    //attribute type ids are as follows, with their attributes:
+ 
+    //Property enumerator translations
+    //Wheel = 0 - not a wheel, 1 - normal, 2 - Omni, 3 - Mecanum
+    //Friction = 0 - None, 1 - High, 2 - Medium, 3 - Low
+    //Internal Diameter = 0 - One, 1 - PointFive, 2 - PointTwoFive
+    //Pressure = 0 - psi60, 1 - psi20, 2 - psi10    
+    //Stages = 0 - SingleStageElevator, 1 - CascadingStageOne, 2 - CascadingStageTwo, 3 - ContinuousStage1, 
+    4 - ContinuousStage2
+    //CAN or PWM - true = CAN, false = PWM
 
-
-    4 bytes   :  float   -  speed of the motor attached to the joint
-    4 bytes   :  float   -  torque of the motor attached to the joint
+    No Driver //0000
+ 
+    Motor //0001
+    1 byte : boolean - CAN or PWM Ports
+    //if CAN
+    4 bytes : float  - CAN Port 
+    //if PWM
+    4 bytes : float  - PWM Port 
     
-    //for springs
-    4 bytes   :  float   -  resting position of the spring relative to the joint origin
-    4 bytes   :  float   -  spring 
-    4 bytes   :  Uint32  -  type of spring
+    1 Byte  : boolean -  Has Joint Limits
+    //If has joint limits
+    2 bytes : UInt16 - Friction 
+    
+    1 byte  : boolean - Is drive wheel
+    //If is a drive wheel
+    2 bytes : UInt16 - Wheel 
+    
+    2 bytes : Ufloat - InputGear
+    2 bytes : Ufloat - OutputGear
+    1 byte  : boolean - Has Joint Limits
+    1 byte  : boolean - Is Drive Wheel
 
+    Servo //0002
+    2 bytes : float - CAN port
+    1 byte : boolean - has joint limits
+    //If has joint limits
+    2 bytes : float - friction 
+
+    Bumper Pnuematic //0003 
+    2 bytes : float - Solenoid Port 1 
+    2 bytes : float - Solenoid Port 2
+    1 byte : boolean - has joint limits
+    //If has joint limits
+    2 bytes : float - friction
+
+    2 bytes : UInt16 - Internal Diameter
+    2 bytes : Uint16 - Pressure
+
+    RelayPneumatic //0004
+    2 bytes : float - Relay Port
+    1 byte : boolean - has joint limits
+    //If has joint limits
+    2 bytes : UInt16 - Joint Friction
+    
+    2 bytes : UInt16 - Internal Diameter
+    2 bytes : UInt16 - Pressure
+
+    WormScrew //0005
+    1 byte : boolean - CAN or PWM
+    //if CAN
+    2 bytes : float - CAN Port
+    //if PWM
+    2 bytes : float - PWM Port
+    
+    1 byte : boolean - has Joint Limits
+    2 bytes : UInt16 - Friction
+    
+    DualMotor //0006
+    1 byte : boolean - CAN or PWM
+    //if CAN
+    4 bytes : float  - CAN Port 1
+    4 bytes : float  - CAN Port 2
+    //if PWM
+    4 bytes : float  - PWM Port 1
+    4 bytes : float  - PWM Port 2
+    
+    1 byte : boolean - has joint limits
+    //if has joint limits
+    2 bytes : UInt16 - Friction 
+    
+    2 bytes : UInt 16 - Wheel
+    4 bytes : float - Input Gear
+    4 bytes : float - Output Gear
+    1 byte : boolean - Is Drive Wheel
+
+    Elevator //0007
+    1 byte : boolean - Is PWM or CAN
+    //if CAN
+    2 bytes : float - CAN Port
+    //if PWM
+    2 bytes : float - PWM Port
+
+    1 byte : boolean - has joint limits
+    //If has joint limits
+    2 bytes : UInt16 - Joint Friction
+    
+    1 byte : boolean - Has Brake
+    //If has brake    
+    4 bytes : float - Brake Port 1 
+    4 bytes : float - Brake Port 2
+ 
+    2 bytes : UInt16 - Stages
+    4 bytes : float - Input Gear
+    4 bytes : float - Output Gear
 
 Color: color is saved as 2 bytes, but the data that is important is the bits.
  - Bits 0-4 encode the red.
