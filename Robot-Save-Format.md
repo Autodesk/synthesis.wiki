@@ -104,11 +104,7 @@ Properties of the joint, referenced by ID:
     //for each joint
     4 bytes   :  UInt32  -  id of the joint that this attribute applies to
     2 bytes   :  UInt16  -  type of attribute being stored
-    Color: color is saved as 2 bytes:
-     - Bits 0-4 encode the red.
-     - Bits 5-9 encode the green.
-     - Bits 10-14 encode the blue.
-     - Bit 16 is a boolean saying weather this color should override the part's default color.
+
     //attribute type ids are as follows, with their attributes:
 
     //Property enumerator translations
@@ -222,3 +218,11 @@ Backwards compatibility: the section ids and the number of bytes per section all
 Number of bytes in a section: normally stored as a Uint32, however if a 0 byte is read, the reader will assume that the next 8 bytes represent a long. This is in case the number of bytes would overflow a Uint32.
 
 That is standard to all inventor .stl exports, However, because inventor does not save a default color, bit 16 will be used to save whether or not that triangle is part of the bumper for automatic color changes.
+
+Color is currently not supported, but color will be saved in the following format:
+ 
+    Color: color will be saved as 2 bytes:
+     - Bits 0-4 encode the red.
+     - Bits 5-9 encode the green.
+     - Bits 10-14 encode the blue.
+     - Bit 16 is a boolean saying weather this color should override the part's default color.
