@@ -59,7 +59,7 @@ Embedded .stl data with extra data for assembly position:
     4 bytes   :  float   -  point 3 x
     4 bytes   :  float   -  point 3 y
     4 bytes   :  float   -  point 3 z
-    2 bytes   :  Uint16  -  attribute data //this is where color is saved for the .stl see note about color below
+    2 bytes   :  Uint16  -  attribute data //this is where color is saved for the .stl see note about color below. Color is currently unimplemented.
 
 
 Special attribute data for the .stl referenced by id:
@@ -68,7 +68,30 @@ Special attribute data for the .stl referenced by id:
     
     //for each special attribute
     4 bytes   :  UInt32  -  id of the .stl that this attribute applies to
-    2 bytes   :  UInt16  -  type of attribute being stored
+    2 bytes   :  UInt16  -  type of attribute being stored Color, Box Collider, Sphere Collider, Mesh Collider
+
+    //Color - ID: 0000, not yet implemented
+        //Box Collider - 00001
+    4 bytes : float - X scale
+    4 bytes : float - Y scale
+    4 bytes : float - Z scale
+    4 bytes : float - friction
+    1 byte  : boolean - Is Dynamic
+    //If dynamic
+    4 bytes : float - mass
+    
+    //Sphere Collider - 0001
+    4 bytes : float - scale
+    4 bytes : float - friction
+    1 byte  : boolean - Is Dynamic
+    //if dynamic 
+    4 bytes : mass
+
+    //Mesh Collider - 0002
+    4 bytes : float - friction
+    1 byte  : boolean - Is Dynamic
+    //if dynamic 
+    4 bytes : mass
     //the format of attribute data varies.
 
 
@@ -76,6 +99,9 @@ Joint data:
 
     4 bytes   :  Uint32  -  number of joints
     
+    //For each joint
+    4 bytes   :  Uint32  - ID of joint
+
     //for each rotational joint:
     2 bytes   :  UInt16  -  show that joint is a rotational joint
     4 bytes   :  Uint32  -  parent part id
@@ -103,24 +129,19 @@ Joint data:
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
 
 
-Special attribute for the joints referenced by id:
-
-    4 bytes   :  UInt32  -  number of special attributes
+Special attribute for the joint referenced by id:
     
     //for each special attribute
     4 bytes   :  UInt32  -  id of the joint that this attribute applies to
     2 bytes   :  UInt16  -  type of attribute being stored
     //the format of attribute data varies.
     
-    //for friction
-    4 bytes   :  float   -  friction coefficient of the joint
+Spawn 
+
+    4 bytes  : float - Spawn X Coordinate
+    4 bytes  : float - Spawn Y Coordinate
+    4 bytes  : float - Spawn Z Coordinate
     
-    //for springs
-    4 bytes   :  float   -  resting position of the spring relative to the joint origin
-    4 bytes   :  float   -  spring coefficient
-    4 bytes   :  Uint32  -  type of spring
-
-
 Color: color is saved as 2 bytes, but the data that is important is the bits.
  - Bits 0-4 encode the red.
  - Bits 5-9 encode the green.
