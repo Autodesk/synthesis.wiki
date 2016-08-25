@@ -18,20 +18,6 @@ Embedded bitmap image:
 
     X bytes   :  ?????   -  image data
 
-Embedded Field Type data:
-
-//Header for each property set
-TBT - id for property set
-4 bytes   :  UInt32  - number of field elements in property set
-
-//Attributes for each property type
-2 bytes   :  boolean -  Shows if model is dynamic or not
-4 bytes   :  float   -  Mass  
-1 byte    :  UInt 8  -  Surface Friction
-2 bytes   :  boolean -  shows if it is box collider
-2 bytes   :  boolean -  shows if it is sphere collider
-2 bytes   :  boolean -  shows if it is mesh collider
-
 Embedded .stl data with extra data for assembly position:
 
     4 bytes   :  Uint32  -  number of .stl meshes
@@ -60,14 +46,14 @@ Embedded .stl data with extra data for assembly position:
     4 bytes   :  float   -  point 3 y
     4 bytes   :  float   -  point 3 z
     2 bytes   :  Uint16  -  attribute data //this is where color is saved for the .stl see note about color below. Color is currently unimplemented.
-
+    4 bytes   :  UInt32  - ID of attribute data the STL implements
 
 Special attribute data for the .stl referenced by id:
 
     4 bytes   :  UInt32  -  number of special attributes
     
     //for each special attribute
-    4 bytes   :  UInt32  -  id of the .stl that this attribute applies to
+    4 bytes   :  UInt32  -  id of attribute data 
     2 bytes   :  UInt16  -  type of attribute being stored Color, Box Collider, Sphere Collider, Mesh Collider
 
     //Color - ID: 0000, not yet implemented
