@@ -57,7 +57,7 @@ Special attribute data for the .stl referenced by id:
     2 bytes   :  UInt16  -  type of attribute being stored Color, Box Collider, Sphere Collider, Mesh Collider
 
     //Color - ID: 0000, not yet implemented
-        //Box Collider - 00001
+        //Box Collider - 0000
     4 bytes : float - X scale
     4 bytes : float - Y scale
     4 bytes : float - Z scale
