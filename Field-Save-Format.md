@@ -84,9 +84,6 @@ Special attribute data for the .stl referenced by id:
 Joint data:
 
     4 bytes   :  Uint32  -  number of joints
-    
-    //For each joint
-    4 bytes   :  Uint32  - ID of joint
 
     //for each rotational joint:
     2 bytes   :  UInt16  -  show that joint is a rotational joint
