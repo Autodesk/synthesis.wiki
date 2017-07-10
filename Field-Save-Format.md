@@ -85,6 +85,9 @@ Joint data:
 
     4 bytes   :  Uint32  -  number of joints
 
+    //for each joint
+    4 bytes   :  UInt32  -  id of the joint
+
     //for each rotational joint:
     2 bytes   :  UInt16  -  show that joint is a rotational joint
     4 bytes   :  Uint32  -  parent part id
