@@ -7,7 +7,7 @@ The .robot file will save data in a modular format beginning with a header:
     1 byte  :  uint8  -  minor version number
     1 byte  :  uint8  -  patch version number
     1 byte  :  uint8  -  internal version number
-
+    76 bytes:  char   -  ' ' characters
 
 Each modular section of the file will be headed with this section:
 
@@ -224,4 +224,4 @@ Color is currently not supported, but color will be saved in the following forma
      - Bits 0-4 encode the red.
      - Bits 5-9 encode the green.
      - Bits 10-14 encode the blue.
-     - Bit 16 is a boolean saying weather this color should override the part's default color.
+     - Bit 15 is a boolean saying weather this color should override the part's default color.
