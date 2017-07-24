@@ -122,12 +122,14 @@ Special attribute for the joint referenced by id:
     2 bytes   :  UInt16  -  type of attribute being stored
     //the format of attribute data varies.
     
-Spawn 
+Joint Types:
 
-    4 bytes  : float - Spawn X Coordinate
-    4 bytes  : float - Spawn Y Coordinate
-    4 bytes  : float - Spawn Z Coordinate
-    
+    0000 - Rotational
+    0001 - Linear
+    0002 - Cylindrical
+    0003 - Planar
+    0004 - Ball
+
 Color: color is saved as 2 bytes, but the data that is important is the bits.
  - Bits 0-4 encode the red.
  - Bits 5-9 encode the green.
