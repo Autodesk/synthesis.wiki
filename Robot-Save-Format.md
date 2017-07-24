@@ -71,9 +71,12 @@ Special attribute data for the .stl referenced by id:
 Joint data:
 
     4 bytes   :  Uint32  -  number of joints
-    
+
+    //for each joint
+    4 bytes   :  UInt32  -  id of the joint
+
     //for each rotational joint:
-    2 bytes   :  UInt16  -  show that joint is a rotational joint //0000 is the id for rotational joint
+    2 bytes   :  UInt16  -  show that joint is a rotational joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
     4 bytes   :  float   -  x of vector normal to the plane of rotation
@@ -86,7 +89,7 @@ Joint data:
     4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
     
     //for each linear joint:
-    2 bytes   :  UInt16  -  show that joint is a linear joint //0001 is the id for linear joint
+    2 bytes   :  UInt16  -  show that joint is a linear joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
     4 bytes   :  float   -  x of vector parallel to the movement
@@ -97,6 +100,66 @@ Joint data:
     4 bytes   :  float   -  point of connection z relative to parent part
     4 bytes   :  float   -  cm of freedom in the direction of the defining vector
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
+
+    //for each cylindrical joint:
+    2 bytes   :  UInt16  -  show that joint is a cylindrical joint
+    4 bytes   :  Uint32  -  parent part id
+    4 bytes   :  Uint32  -  child part id
+    4 bytes   :  float   -  x of vector normal to the plane of rotation
+    4 bytes   :  float   -  y of vector normal to the plane of rotation
+    4 bytes   :  float   -  z of vector normal to the plane of rotation
+    4 bytes   :  float   -  x of vector parallel to the movement
+    4 bytes   :  float   -  y of vector parallel to the movement
+    4 bytes   :  float   -  z of vector parallel to the movement
+    4 bytes   :  float   -  point of axis x relative to parent part
+    4 bytes   :  float   -  point of axis y relative to parent part
+    4 bytes   :  float   -  point of axis z relative to parent part
+    4 bytes   :  float   -  point of connection x relative to parent part
+    4 bytes   :  float   -  point of connection y relative to parent part
+    4 bytes   :  float   -  point of connection z relative to parent part
+    4 bytes   :  float   -  cm of freedom in the direction of the defining vector
+    4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
+    4 bytes   :  float   -  degree of freedom clockwise
+    4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
+
+    //for each planar joint:
+    2 bytes   :  UInt16  -  show that joint is a planar joint
+    4 bytes   :  Uint32  -  parent part id
+    4 bytes   :  Uint32  -  child part id
+    4 bytes   :  float   -  x of vector parallel to the defining plane (see bottom of page)
+    4 bytes   :  float   -  y of vector parallel to the defining plane (see bottom of page)
+    4 bytes   :  float   -  z of vector parallel to the defining plane (see bottom of page)
+    4 bytes   :  float   -  point of connection x relative to parent part
+    4 bytes   :  float   -  point of connection y relative to parent part
+    4 bytes   :  float   -  point of connection z relative to parent part
+    4 bytes   :  float   -  degree of freedom clockwise
+    4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians
+    4 bytes   :  float   -  (0) cm of freedom in the direction of the vector (see bottom of page)
+    4 bytes   :  float   -  (1) cm of freedom opposite the direction of the vector (see bottom of page)
+    4 bytes   :  float   -  (2) cm of freedom forward perpendicular to the vector (see bottom of page)
+    4 bytes   :  float   -  (3) cm of freedom backward perpendicular to the vector (see bottom of page)
+
+    //for each ball joint:
+    2 bytes   :  UInt16  -  show that joint is a ball joint
+    4 bytes   :  Uint32  -  parent part id
+    4 bytes   :  Uint32  -  child part id
+    4 bytes   :  float   -  point of connection x relative to parent part
+    4 bytes   :  float   -  point of connection y relative to parent part
+    4 bytes   :  float   -  point of connection z relative to parent part
+    4 bytes   :  float   -  degree of freedom clockwise 1
+    4 bytes   :  float   -  degree of freedom counter-clockwise 1 //standard to make both pi radians
+    4 bytes   :  float   -  degree of freedom clockwise 2
+    4 bytes   :  float   -  degree of freedom counter-clockwise 2 //standard to make both pi radians
+    4 bytes   :  float   -  degree of freedom clockwise 3
+    4 bytes   :  float   -  degree of freedom counter-clockwise 3 //standard to make both pi radians
+
+Joint Types:
+
+    0000 - Rotational
+    0001 - Linear
+    0002 - Cylindrical
+    0003 - Planar
+    0004 - Ball
 
 
 Properties of the joint, referenced by ID:
