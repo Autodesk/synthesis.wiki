@@ -164,6 +164,10 @@ Joint Types:
 
 Properties of the joint, referenced by ID:
 
+    //At the beginning of the section
+    4 bytes   :  UInt32  -  number of joint attributes/drivers 
+
+    //At the beginning of each joint attribute/driver
     4 bytes   :  UInt32  -  id of the joint that this attribute applies to
     2 bytes   :  UInt16  -  type of attribute being stored
 
