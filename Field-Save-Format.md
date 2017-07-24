@@ -8,7 +8,12 @@ The .field file will save data in a modular format beginning with a header:
 
 Each modular section of the file will be headed with this section:
 
-
+    //ids are as follows:
+    //for image :0000
+    //for .stl : 0001
+    //for .stl attributes/colliders (fields only) : 0002
+    //for joints : 0003
+    //for joint attributes/drivers (robots only) : 0004
     4 bytes   :  Uint32  -  id of the section
     4 bytes   :  Uint32  -  number of bytes in the section
 
