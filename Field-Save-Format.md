@@ -114,6 +114,57 @@ Joint data:
     4 bytes   :  float   -  cm of freedom in the direction of the defining vector
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
 
+    //for each cylindrical joint:
+    2 bytes   :  UInt16  -  show that joint is a cylindrical joint
+    4 bytes   :  Uint32  -  parent part id
+    4 bytes   :  Uint32  -  child part id
+    4 bytes   :  float   -  x of vector normal to the plane of rotation
+    4 bytes   :  float   -  y of vector normal to the plane of rotation
+    4 bytes   :  float   -  z of vector normal to the plane of rotation
+    4 bytes   :  float   -  x of vector parallel to the movement
+    4 bytes   :  float   -  y of vector parallel to the movement
+    4 bytes   :  float   -  z of vector parallel to the movement
+    4 bytes   :  float   -  point of axis x relative to parent part
+    4 bytes   :  float   -  point of axis y relative to parent part
+    4 bytes   :  float   -  point of axis z relative to parent part
+    4 bytes   :  float   -  point of connection x relative to parent part
+    4 bytes   :  float   -  point of connection y relative to parent part
+    4 bytes   :  float   -  point of connection z relative to parent part
+    4 bytes   :  float   -  cm of freedom in the direction of the defining vector
+    4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
+    4 bytes   :  float   -  degree of freedom clockwise
+    4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
+
+    //for each planar joint:
+    2 bytes   :  UInt16  -  show that joint is a planar joint
+    4 bytes   :  Uint32  -  parent part id
+    4 bytes   :  Uint32  -  child part id
+    4 bytes   :  float   -  x of vector parallel to the defining plane (see bottom of page)
+    4 bytes   :  float   -  y of vector parallel to the defining plane (see bottom of page)
+    4 bytes   :  float   -  z of vector parallel to the defining plane (see bottom of page)
+    4 bytes   :  float   -  point of connection x relative to parent part
+    4 bytes   :  float   -  point of connection y relative to parent part
+    4 bytes   :  float   -  point of connection z relative to parent part
+    4 bytes   :  float   -  degree of freedom clockwise
+    4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians
+    4 bytes   :  float   -  (0) cm of freedom in the direction of the vector (see bottom of page)
+    4 bytes   :  float   -  (1) cm of freedom opposite the direction of the vector (see bottom of page)
+    4 bytes   :  float   -  (2) cm of freedom forward perpendicular to the vector (see bottom of page)
+    4 bytes   :  float   -  (3) cm of freedom backward perpendicular to the vector (see bottom of page)
+
+    //for each ball joint:
+    2 bytes   :  UInt16  -  show that joint is a ball joint
+    4 bytes   :  Uint32  -  parent part id
+    4 bytes   :  Uint32  -  child part id
+    4 bytes   :  float   -  point of connection x relative to parent part
+    4 bytes   :  float   -  point of connection y relative to parent part
+    4 bytes   :  float   -  point of connection z relative to parent part
+    4 bytes   :  float   -  degree of freedom clockwise 1
+    4 bytes   :  float   -  degree of freedom counter-clockwise 1 //standard to make both pi radians
+    4 bytes   :  float   -  degree of freedom clockwise 2
+    4 bytes   :  float   -  degree of freedom counter-clockwise 2 //standard to make both pi radians
+    4 bytes   :  float   -  degree of freedom clockwise 3
+    4 bytes   :  float   -  degree of freedom counter-clockwise 3 //standard to make both pi radians
 
 Special attribute for the joint referenced by id:
     
@@ -141,3 +192,5 @@ Backwards compatibility: the section ids and the number of bytes per section all
 Number of bytes in a section: normally stored as a Uint32, however if a 0 byte is read, the reader will assume that the next 8 bytes represent a long. This is in case the number of bytes would overflow a Uint32.
 
 That is standard to all inventor .stl exports, However, because inventor does not save a default color, bit 16 will be used to save whether or not that triangle is part of the bumper for automatic color changes.
+
+Info about planar joints: ![](https://www.dropbox.com/s/acf1xip89jynlxa/PlanarGuide.PNG?dl=0)
