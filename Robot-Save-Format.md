@@ -164,8 +164,6 @@ Joint Types:
 
 Properties of the joint, referenced by ID:
 
-    //Attached to the bottom of the joint definition
-    //for each joint
     4 bytes   :  UInt32  -  id of the joint that this attribute applies to
     2 bytes   :  UInt16  -  type of attribute being stored
 
