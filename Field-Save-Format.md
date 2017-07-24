@@ -193,4 +193,4 @@ Number of bytes in a section: normally stored as a Uint32, however if a 0 byte i
 
 That is standard to all inventor .stl exports, However, because inventor does not save a default color, bit 16 will be used to save whether or not that triangle is part of the bumper for automatic color changes.
 
-Info about planar joints: ![](https://www.dropbox.com/s/acf1xip89jynlxa/PlanarGuide.PNG?dl=0)
+Info about planar joints: see this diagram https://www.dropbox.com/s/acf1xip89jynlxa/PlanarGuide.PNG?dl=0
