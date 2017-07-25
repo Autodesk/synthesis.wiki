@@ -50,7 +50,7 @@ Embedded .stl data with extra data for assembly position:
     4 bytes   :  float   -  point 3 x
     4 bytes   :  float   -  point 3 y
     4 bytes   :  float   -  point 3 z
-    2 bytes   :  Uint16  -  attribute data //this is where color is saved for the .stl see note about color below. Color is currently unimplemented.
+    2 bytes   :  Uint16  -  color data //See notes about color at the bottom
     4 bytes   :  UInt32  - ID of attribute data the STL implements
 
 Special attribute data for the .stl referenced by id:
@@ -61,7 +61,6 @@ Special attribute data for the .stl referenced by id:
     4 bytes   :  UInt32  -  id of attribute data 
     2 bytes   :  UInt16  -  type of attribute being stored Color, Box Collider, Sphere Collider, Mesh Collider
 
-    //Color - ID: 0000, not yet implemented
         //Box Collider - 0000
     4 bytes : float - X scale
     4 bytes : float - Y scale
