@@ -59,11 +59,11 @@ Embedded .stl data with extra data for assembly position:
 
 Special attribute data for the .stl referenced by id:
 
-    4 bytes   :  UInt32  -  number of special attributes
+    4 bytes   :  UInt32  -  number of field definitions
     
     //for each special attribute
     4 bytes   :  UInt32  -  id of attribute data 
-    2 bytes   :  UInt16  -  type of attribute being stored Color, Box Collider, Sphere Collider, Mesh Collider
+    2 bytes   :  UInt16  -  type of field definition being stored Box Collider, Sphere Collider, Mesh Collider
 
         //Box Collider - 0000
     4 bytes : float - X scale
@@ -95,9 +95,9 @@ Joint data:
 
     //for each joint
     4 bytes   :  UInt32  -  id of the joint
+    2 bytes   :  UInt16  -  joint type id 
 
     //for each rotational joint:
-    2 bytes   :  UInt16  -  show that joint is a rotational joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
     4 bytes   :  float   -  x of vector normal to the plane of rotation
@@ -110,7 +110,6 @@ Joint data:
     4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
     
     //for each linear joint:
-    2 bytes   :  UInt16  -  show that joint is a linear joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
     4 bytes   :  float   -  x of vector parallel to the movement
@@ -123,7 +122,6 @@ Joint data:
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
 
     //for each cylindrical joint:
-    2 bytes   :  UInt16  -  show that joint is a cylindrical joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
     4 bytes   :  float   -  x of vector normal to the plane of rotation
@@ -144,7 +142,6 @@ Joint data:
     4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
 
     //for each planar joint:
-    2 bytes   :  UInt16  -  show that joint is a planar joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
     4 bytes   :  float   -  x of vector parallel to the defining plane (see bottom of page)
@@ -161,7 +158,6 @@ Joint data:
     4 bytes   :  float   -  (3) cm of freedom backward perpendicular to the vector (see bottom of page)
 
     //for each ball joint:
-    2 bytes   :  UInt16  -  show that joint is a ball joint
     4 bytes   :  Uint32  -  parent part id
     4 bytes   :  Uint32  -  child part id
     4 bytes   :  float   -  point of connection x relative to parent part
@@ -174,13 +170,7 @@ Joint data:
     4 bytes   :  float   -  degree of freedom clockwise 3
     4 bytes   :  float   -  degree of freedom counter-clockwise 3 //standard to make both pi radians
 
-Special attribute for the joint referenced by id:
-    
-    //for each special attribute
-    4 bytes   :  UInt32  -  id of the joint that this attribute applies to
-    2 bytes   :  UInt16  -  type of attribute being stored
-    //the format of attribute data varies.
-    
+
 Joint Types:
 
     0000 - Rotational
