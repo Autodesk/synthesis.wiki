@@ -2,7 +2,7 @@
 - [.....] File Header
 - [Int32] Number of visual sub-meshes
 - [.....] Sub-meshes
-- [Int32] Number of collision sub-meshes
+- [Int32] Number of collision sub-meshes (Robots only)
 - [.....] Sub-meshes
 - [.....] Physical Properties
 
@@ -44,7 +44,7 @@
    + [Int32] Vertex #2
    + [Int32] Vertex #3
 
-#### Physical Properties
+#### Physical Properties (Robot meshes only)
 - [Flt32] Total mass
 - [Flt32] Center of Mass X
 - [Flt32] Center of Mass Y
