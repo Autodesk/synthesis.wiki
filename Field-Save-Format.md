@@ -106,6 +106,7 @@ Joint data:
     4 bytes   :  float   -  point of axis x relative to parent part
     4 bytes   :  float   -  point of axis y relative to parent part
     4 bytes   :  float   -  point of axis z relative to parent part
+    1 byte    :  bool    -  Has Angular Limits
     4 bytes   :  float   -  degree of freedom clockwise
     4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
     
@@ -118,7 +119,9 @@ Joint data:
     4 bytes   :  float   -  point of connection x relative to parent part
     4 bytes   :  float   -  point of connection y relative to parent part
     4 bytes   :  float   -  point of connection z relative to parent part
+    1 byte    :  bool    -  Has an end limit
     4 bytes   :  float   -  cm of freedom in the direction of the defining vector
+    1 byte    :  bool    -  Has a start limit
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
 
     //for each cylindrical joint:
@@ -136,8 +139,11 @@ Joint data:
     4 bytes   :  float   -  point of connection x relative to parent part
     4 bytes   :  float   -  point of connection y relative to parent part
     4 bytes   :  float   -  point of connection z relative to parent part
+    1 byte    :  bool    -  Has an end limit
     4 bytes   :  float   -  cm of freedom in the direction of the defining vector
+    1 byte    :  bool    -  Has a start limit
     4 bytes   :  float   -  cm of freedom opposite the direction of the defining vector
+    1 byte    :  bool    -  Has angular limits
     4 bytes   :  float   -  degree of freedom clockwise
     4 bytes   :  float   -  degree of freedom counter-clockwise //standard to make both pi radians for full circle mobility
 
