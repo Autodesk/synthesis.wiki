@@ -5,25 +5,27 @@ Quick Swap Mode can be started from the main menu. Users select parts, and the Q
 Code for QuickSwap is found in several scripts:
 1. QuickSwapMode.cs has the majority of the functions for part selection and robot loading. 
 2. RNJoint.cs  
-    `public void CreateManipulatorJoint()` Creates node_0 of a manipulator for QuickSwap mode. Node_0 is used to attach the manipulator to the robot.
+    `public void CreateManipulatorJoint()`   
+Creates node_0 of a manipulator for QuickSwap mode. Node_0 is used to attach the manipulator to the robot.
 
 3. MainState.cs  
 `if (QuickSwapMode.hasManipulator)`
         `{`
             `Debug.Log(LoadManipulator(PlayerPrefs.GetString("simSelectedManipulator")) ? "Load manipulator success" : "Load manipulator failed");`
-        `}` Loads a manipulator if one is selected.  
+        `}`  
+Loads a manipulator if one is selected.  
 
 `if(QuickSwapMode.hasManipulator) DriveJoints.UpdateAllMotors(manipulatorNode, packet.dio, QuickSwapMode.GetMecanum());`
 Updates the motors associated with the a manipulator. 
 
-= = = = Changing the field
+### ### ### ### ### Changing the field
 Right now, the field being loaded is the 2014 field, which loads the fastest and is good for developer testing purposes. However, for the January 2018 release, the field should be set to the field from the new challenge (2018). In `public void StartSwapSim()`, change 
         `PlayerPrefs.SetString("simSelectedField", "C:\\Program Files (x86)\\Autodesk\\Synthesis\\Synthesis\\Fields\\2014 Aerial Assist");
         PlayerPrefs.SetString("simSelectedFieldName", "2014 Aerial Assist");` to the File Path and name of the new field.
 You could also implement the field chooser in QuickSwapMode. 
 
-= = = = Adding More Part Options
-Currently, the process for developers for adding new parts as options for QuickSwap is a hefty and not very efficient. This could be a potential area of improvement. (Making pre-fab(s) could help but it wouldn't eliminate this process.) To add a part:
+### ### ### ### ### Adding More Part Options
+Currently, the process for developers for adding new parts as options for QuickSwap is a hefty and not very efficient. This could be a potential area of improvement. (Making pre-fab(s) could help but it wouldn't eliminate this process.) To add a part:  
 **In Unity**
 1. In the heirarchy, expand MainMenu > MainCamera > SimTab > QuickSwapMode. Expand the panel you want to add the part to (WheelPanel, DriveBasePanel or ManipulatorPanel.)  
 2. Copy and paste one of the parts already in that panel. That will copy all of the properties/scripts associated with a part such as the text label.  Rename the part in the Inspector. 
@@ -40,6 +42,7 @@ Currently, the process for developers for adding new parts as options for QuickS
 1. Open the QuickSwapMode.cs script. Create a GameObject for your part. Ex: `private GameObject omniWheel'
 2. In `FindAllGameObjects()`, add a line for finding the object of the part. Ex: `omniWheel = GameObject.Find("OmniWheel");`  
 3. Also in `FindAllGameObjects()`, add your part to the list of part types. Make sure that the index of the part is the same index you entered in the "On Click()" of the "Button (Script)". Ex: `wheels = new List<GameObject> { tractionWheel, colsonWheel, omniWheel };` In this case, "omniWheel" is indexed as 2, so in Unity, it should also have the index of 2 entered. 
-4. For drive bases and manipulators, in `GetDriveBase(int baseID)`or `GetManipulator(int manipulatorID)`, add a case for the index of your part. Then, set it to return the File Path the CAD model for that part. I have all parts in a "MixandMatch" folder that can be downloaded by the user and placed in Documents. 
-Example: `case 1: //Mech Drive Base
-                return (System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments) + "\\MixAndMatch\\DriveBases\\MechDrive");`
+4. For drive bases and manipulators, in `GetDriveBase(int baseID)`or `GetManipulator(int manipulatorID)`, add a case for the index of your part. Then, set it to return the File Path the CAD model for that part. I have all parts in a "MixandMatch" folder that can be downloaded by the user and placed in Documents.  
+Example:  
+`case 1: //Mech Drive Base'  
+                'return (System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments) + "\\MixAndMatch\\DriveBases\\MechDrive");`
