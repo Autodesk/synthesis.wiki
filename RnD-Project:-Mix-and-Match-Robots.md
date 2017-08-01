@@ -1,1 +1,0 @@
-Mix and Match, or "QuickSwap", will allow the user to quickly choose from pre-configured robot parts such as wheels, drive bases and manipulators within the simulator. 
