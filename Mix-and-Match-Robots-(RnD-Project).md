@@ -18,13 +18,13 @@ Loads a manipulator if one is selected.
 `if(QuickSwapMode.hasManipulator) DriveJoints.UpdateAllMotors(manipulatorNode, packet.dio, QuickSwapMode.GetMecanum());`
 Updates the motors associated with the a manipulator. 
 
-### ### ### ### ### Changing the field
+### Changing the field
 Right now, the field being loaded is the 2014 field, which loads the fastest and is good for developer testing purposes. However, for the January 2018 release, the field should be set to the field from the new challenge (2018). In `public void StartSwapSim()`, change 
         `PlayerPrefs.SetString("simSelectedField", "C:\\Program Files (x86)\\Autodesk\\Synthesis\\Synthesis\\Fields\\2014 Aerial Assist");
         PlayerPrefs.SetString("simSelectedFieldName", "2014 Aerial Assist");` to the File Path and name of the new field.
 You could also implement the field chooser in QuickSwapMode. 
 
-### ### ### ### ### Adding More Part Options
+### Adding More Part Options
 Currently, the process for developers for adding new parts as options for QuickSwap is a hefty and not very efficient. This could be a potential area of improvement. (Making pre-fab(s) could help but it wouldn't eliminate this process.) To add a part:  
 **In Unity**
 1. In the heirarchy, expand MainMenu > MainCamera > SimTab > QuickSwapMode. Expand the panel you want to add the part to (WheelPanel, DriveBasePanel or ManipulatorPanel.)  
