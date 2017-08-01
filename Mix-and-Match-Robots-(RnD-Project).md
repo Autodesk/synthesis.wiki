@@ -44,5 +44,5 @@ Currently, the process for developers for adding new parts as options for QuickS
 3. Also in `FindAllGameObjects()`, add your part to the list of part types. Make sure that the index of the part is the same index you entered in the "On Click()" of the "Button (Script)". Ex: `wheels = new List<GameObject> { tractionWheel, colsonWheel, omniWheel };` In this case, "omniWheel" is indexed as 2, so in Unity, it should also have the index of 2 entered. 
 4. For drive bases and manipulators, in `GetDriveBase(int baseID)`or `GetManipulator(int manipulatorID)`, add a case for the index of your part. Then, set it to return the File Path the CAD model for that part. I have all parts in a "MixandMatch" folder that can be downloaded by the user and placed in Documents.  
 Example:  
-`case 1: //Mech Drive Base'  
-                'return (System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments) + "\\MixAndMatch\\DriveBases\\MechDrive");`
+`case 1: //Mech Drive Base` 
+                `return (System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments) + "\\MixAndMatch\\DriveBases\\MechDrive");`
