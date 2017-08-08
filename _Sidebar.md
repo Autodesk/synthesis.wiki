@@ -1,38 +1,5 @@
-##Engine
-####Unity 4 (current build)
-* [Home](Unity4_Home)
-* [About](About)
-* [auxFunctions](auxFunctions)
-* [Better Wheel Collider](Better-Wheel-Collider)
-* [BXDExtensions](BXDExtensions)
-* [Controls](Controls)
-* [Dialog Window](DialogWindow)
-* [Drive Joints](DriveJoints)
-* [Dynamic Camera](Dynamic-Camera)
-* [Elevator Script](ElevatorScript)
-* [File Browser](File-Browser)
-* [GUIController](GUIController)
-* [Init](Init)
-* [Installer](Installer)
-* [MathfExensions](MathfExtensions)
-* [Overlaywindow](OverlayWindow)
-* [Setup](Setup)
-* [TextWindow](TextWindow)
-* [Unity Field Definition](Unity-Field-Definition)
-* [UnityPacket](UnityPacket)
-* [UnityRigidNode](UnityRigidNode)
-* [UserMessageManager](UserMessageManager)
-* [Using the Simulator](Using-the-Simulator)
-
-####OpenTK & Bullet (Research)
-* [Home](EngineResearch_Home)
-* [Build Instructions](Build-Instructions)
-* [Bullet Physics](Bullet-Physics)
-* [OpenTK](OpenTK)
-* [Research Documentation](Bullet OpenTK Simulation Documentation 2016)
-
-####Unity 5 & Bullet (Research)
-* Currently still in early development
+##Simulator Engine
+####Unity 5 (current build)
 
 ##Exporters
 ####Field and Robot Exporters
@@ -51,13 +18,6 @@
 * [New XML Based BXDJ File Format](New-XML-Based-BXDJ-File-Format)
 * [The BXD File Formats (Very Rough Draft)](The-BXD-File-Formats-(Very-Rough-Draft))
 * [UTF 8 String Structure](UTF-8-String-Structure)
-
-####Exporter Addin Research
-* [Home](ExporterResearch_Home)
-* [Robot Save Format](Robot-Save-Format)
-* [Field Save Format](Field-Save-Format)
-* [Save Formats](Save-Formats)
-
 
 ##Emulator
 ####Fake-WPILib
