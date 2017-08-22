@@ -1,28 +1,6 @@
-Mix and Match, or "QuickSwap", will allow the user to quickly choose from pre-configured robot parts such as wheels, drive bases and manipulators within the simulator. 
+Mix and Match will allow the user to quickly choose from pre-configured robot parts such as wheels, drive bases and manipulators within the simulator. 
 
-Quick Swap Mode can be started from the main menu. Users select parts, and the QuickSwap scene is initialized. 
-
-Code for QuickSwap is found in several scripts:
-1. QuickSwapMode.cs has the majority of the functions for part selection and robot loading. 
-2. RNJoint.cs  
-    `public void CreateManipulatorJoint()`   
-Creates node_0 of a manipulator for QuickSwap mode. Node_0 is used to attach the manipulator to the robot.
-
-3. MainState.cs  
-`if (QuickSwapMode.hasManipulator)`
-        `{`
-            `Debug.Log(LoadManipulator(PlayerPrefs.GetString("simSelectedManipulator")) ? "Load manipulator success" : "Load manipulator failed");`
-        `}`  
-Loads a manipulator if one is selected.  
-
-`if(QuickSwapMode.hasManipulator) DriveJoints.UpdateAllMotors(manipulatorNode, packet.dio, QuickSwapMode.GetMecanum());`
-Updates the motors associated with the a manipulator. 
-
-### Changing the field
-Right now, the field being loaded is the 2014 field, which loads the fastest and is good for developer testing purposes. However, for the January 2018 release, the field should be set to the field from the new challenge (2018). In `public void StartSwapSim()`, change 
-        `PlayerPrefs.SetString("simSelectedField", "C:\\Program Files (x86)\\Autodesk\\Synthesis\\Synthesis\\Fields\\2014 Aerial Assist");
-        PlayerPrefs.SetString("simSelectedFieldName", "2014 Aerial Assist");` to the File Path and name of the new field.
-You could also implement the field chooser in QuickSwapMode. 
+Mix And Match Mode can be started from the main menu. Users select parts, and the MixAndMatch scene is initialized. .  
 
 ### Adding More Part Options
 Currently, the process for developers for adding new parts as options for QuickSwap is a hefty and not very efficient. This could be a potential area of improvement. (Making pre-fab(s) could help but it wouldn't eliminate this process.) To add a part:  
@@ -39,10 +17,31 @@ Currently, the process for developers for adding new parts as options for QuickS
 10. In the Heirachy, select the part. Add an Image component by clicking "Add Component" and searching for "Image". Click the small circle on the right of the "Source Image" box. Select your image. (It should be in the Scene tab.)
 
 **In the script**
-1. Open the QuickSwapMode.cs script. Create a GameObject for your part. Ex: `private GameObject omniWheel'
+1. Open the MixAndMatchMode.cs script. In the variables region, create a GameObject for your part. Ex: `private GameObject omniWheel'
 2. In `FindAllGameObjects()`, add a line for finding the object of the part. Ex: `omniWheel = GameObject.Find("OmniWheel");`  
 3. Also in `FindAllGameObjects()`, add your part to the list of part types. Make sure that the index of the part is the same index you entered in the "On Click()" of the "Button (Script)". Ex: `wheels = new List<GameObject> { tractionWheel, colsonWheel, omniWheel };` In this case, "omniWheel" is indexed as 2, so in Unity, it should also have the index of 2 entered. 
-4. For drive bases and manipulators, in `GetDriveBase(int baseID)`or `GetManipulator(int manipulatorID)`, add a case for the index of your part. Then, set it to return the File Path the CAD model for that part. I have all parts in a "MixandMatch" folder that can be downloaded by the user and placed in Documents.  
+4. In the MaMGetters.cs script, in `GetDriveBase(int baseID)`, `GetManipulator(int manipulatorID)` or  `GetWheel (int wheelID)` add a case for the index of your part. Then, set it to return the File Path the CAD model for that part. I have all parts in a "MixandMatch" folder that can be downloaded by the user and placed in Documents.  
 Example:  
 `case 1:`    
 `return (System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments) + "\\MixAndMatch\\DriveBases\\MechDrive");`
+5. For wheels, you will also want to add a case in GetWheelFriction(int wheelID), public float GetWheelMass(int wheelID), and public float GetWheelRadius(int wheelID). I found the values on the websites of vendors that sell the wheels, such as Andymark and Vex.
+6. Go to MaMInfoText.cs. In `SetWheelInfoText(int wheel)`, `SetBaseInfoText(int driveBase)` or `SetManipulatorInfoText(int manipulator)`, add  a case for your part. Write the description of the part, which will show up in the Info Panel when that part is selected. 
+
+### Presets
+Presets allow users to save a configuration of a Wheel + Drive Base + Manipulator. The presets are saved in an XML file stored in persistent data so that it is saved even if the user closes the application and re-opens. There are several scripts associated with handling presets.  
+
+XMLManager.cs
+Saves and loads MaMPreset objects between the XML file and the list, itemDB.xmlList. 
+
+MaMPreset.cs
+Class for instantiating MaMPreset objects with WheelIndex, DriveBaseIndex, ManipulatorIndex, and Name properties. 
+
+MaMPresetMono.cs
+Extends Monobehavior and Creates the GameObjects that are clones of the preset prefab. This is what the user sees and interacts with in the Mix and Match panel. This script is attached to the PresetPanel object in the MainMenu scene. If errors occur, make sure “Preset” is set to the PresetPrefab (open the Project tab, go to Assets > Resources > Prefabs). Make sure “Parent” is set to the Rect Transform of PresetPanel. 
+
+MixAndMatchMode.cs
+There is a region called “Presets”. Robot.cs is responsible for loading all preset objects from the list, itemDB.xmlList. It also handles adding and deleting presets.
+
+### How robots are loaded
+
+### Scrolling
