@@ -4,7 +4,6 @@ Mix And Match Mode can be started from the main menu. Users select parts, and th
 
 ### Adding More Part Options
 Currently, the process for developers for adding new parts as options for QuickSwap is a hefty and not very efficient. This could be a potential area of improvement. (Making pre-fab(s) could help but it wouldn't eliminate this process.) To add a part:  
-  
 **In Unity**
 1. In the heirarchy, expand MainMenu > MainCamera > SimTab > QuickSwapMode. Expand the panel you want to add the part to (WheelPanel, DriveBasePanel or ManipulatorPanel.)  
 2. Copy and paste one of the parts already in that panel. That will copy all of the properties/scripts associated with a part such as the text label.  Rename the part in the Inspector. 
@@ -31,16 +30,16 @@ Example:
 ### Presets
 Presets allow users to save a configuration of a Wheel + Drive Base + Manipulator. The presets are saved in an XML file stored in persistent data so that it is saved even if the user closes the application and re-opens. There are several scripts associated with handling presets.  
 
-XMLManager.cs  
+XMLManager.cs
 Saves and loads MaMPreset objects between the XML file and the list, itemDB.xmlList. 
 
-MaMPreset.cs  
+MaMPreset.cs
 Class for instantiating MaMPreset objects with WheelIndex, DriveBaseIndex, ManipulatorIndex, and Name properties. 
 
-MaMPresetMono.cs  
+MaMPresetMono.cs
 Extends Monobehavior and Creates the GameObjects that are clones of the preset prefab. This is what the user sees and interacts with in the Mix and Match panel. This script is attached to the PresetPanel object in the MainMenu scene. If errors occur, make sure “Preset” is set to the PresetPrefab (open the Project tab, go to Assets > Resources > Prefabs). Make sure “Parent” is set to the Rect Transform of PresetPanel. 
 
-MixAndMatchMode.cs  
+MixAndMatchMode.cs
 There is a region called “Presets”. Robot.cs is responsible for loading all preset objects from the list, itemDB.xmlList. It also handles adding and deleting presets.
 
 ### How robots are loaded
