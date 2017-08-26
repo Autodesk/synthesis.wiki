@@ -1,7 +1,8 @@
 ## Simulator Engine
 #### Unity 5 (current build)
 * [Setup](Simulator-Home)
-* [auxFunctions](auxFunctions)
+* [AuxFunctions](auxFunctions)
+* [Bullet Physics](Bullet-Physics)
 * [Dynamic Camera](Dynamic-Camera)
 ## Exporters
 #### Field and Robot Exporters
