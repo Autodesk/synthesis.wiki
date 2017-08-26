@@ -2,6 +2,7 @@
 #### Unity 5 (current build)
 * [Setup](Simulator-Home)
 * [auxFunctions](auxFunctions)
+* [Dynamic Camera](Dynamic-Camera)
 ## Exporters
 #### Field and Robot Exporters
 * [Home](Exporter_Home)
