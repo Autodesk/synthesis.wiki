@@ -1,6 +1,7 @@
 ## Simulator Engine
 #### Unity 5 (current build)
 * [Setup](Simulator-Home)
+* [auxFunctions](auxFunctions)
 ## Exporters
 #### Field and Robot Exporters
 * [Home](Exporter_Home)
