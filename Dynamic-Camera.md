@@ -59,17 +59,6 @@ Updates this instance after all other Update functions are called
 
 <a name="SwitchCameraStateCS"></a>
 ```public void``` SwitchCameraState(CameraState state)
-Enables the scrolling
-  * Parameters
-    * ```state``` "CameraState": A CameraState that controls which view the camera is in
-
-<a name="EnableMovingCS"></a>
-```public void``` EnableMoving()
-Enables the scrolling
-
-<a name="DisableMovingCS"></a>
-```public void``` DisableMoving()
-Disables the scrolling
 
 <a name="DriverStationState"></a>
 DriverStationState
@@ -77,22 +66,24 @@ DriverStationState
 The class DriverStationState manages the view from the DriversStation
 
 <a name="driverStationState"></a>
-```public``` DriverStationState(MonoBehavior mono)
+```public``` DriverStationState(MonoBehavior mono, bool oppositeSide = false)
 Initializes mono
   * Parameters
     * ```mono``` "MonoBehavior": A MonoBehavior that allows for unity functions to be called in this script
+    * ```oppositeDide```: A boolean indicating if the camera should be placed at the opposite side of the field
 
 <a name="InitDSS"></a>
 ```public override void``` Init()
 Initializes this instance
   * Step-By-Step
-    * Finds robot and sets location based on that
+    * Finds robot and sets location based on whether it is at the opposite side of the field
 
 <a name="UpdateDSS"></a>
 ```public override void``` Update()
 Updates this instance
   * Step-By-Step
     * Sets the rotation to follow the robot
+    * Updates lateral transform if users press A/D key
 
 <a name="EndDSS"></a>
 ```public override void``` End()
@@ -152,7 +143,7 @@ Initializes this instance
 ```public override void``` Update()
 Updates this instance
   * Step-By-Step
-    * Checks for user input and then has actions performed
+    * Checks for user input and then has actions performed (left mouse for rotation, WASD for position transform, scrollwheel for zoom)
 
 <a name="EndFS"></a>
 ```public override void``` End()
