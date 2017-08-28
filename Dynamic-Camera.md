@@ -38,46 +38,46 @@ CameraState
 The class CameraState is an abstract class used for making the different views in the simulation
 
 <a name="InitCS"></a>
-#####```public abstract void``` Init()
+```public abstract void``` Init()
 Initializes this instances
 
 <a name="UpdateCS"></a>
-#####```public abstract void``` Update()
+```public abstract void``` Update()
 Updates this instance
 
 <a name="EndCS"></a>
-#####```public abstract void``` End()
+```public abstract void``` End()
 Ends this instance
 
 <a name="StartCS"></a>
-#####```void``` Start()
+```void``` Start()
 Starts this instance
 
 <a name="LateUpdateCS"></a>
-#####```void``` LateUpdate()
+```void``` LateUpdate()
 Updates this instance after all other Update functions are called
 
 <a name="SwitchCameraStateCS"></a>
-#####```public void``` SwitchCameraState(CameraState state)
+```public void``` SwitchCameraState(CameraState state)
 Enables the scrolling
   * Parameters
     * ```state``` "CameraState": A CameraState that controls which view the camera is in
 
 <a name="EnableMovingCS"></a>
-#####```public void``` EnableMoving()
+```public void``` EnableMoving()
 Enables the scrolling
 
 <a name="DisableMovingCS"></a>
-#####```public void``` DisableMoving()
+```public void``` DisableMoving()
 Disables the scrolling
 
 <a name="DriverStationState"></a>
-###DriverStationState
+DriverStationState
 ---
 The class DriverStationState manages the view from the DriversStation
 
 <a name="driverStationState"></a>
-######```public``` DriverStationState(MonoBehavior mono)
+```public``` DriverStationState(MonoBehavior mono)
 Initializes mono
   * Parameters
     * ```mono``` "MonoBehavior": A MonoBehavior that allows for unity functions to be called in this script
