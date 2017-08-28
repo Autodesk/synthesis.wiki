@@ -160,6 +160,7 @@ Updates this instance
     * Updates the target vector to the position of the target object
 
 <a name="ConfigurationState"></a>
+Configuration State
 ---
 This state is made for sensor/robot camera configuration, will focus a given target object or by default on the first robot node. It works basically the same as old orbit view but focus closer.
 
