@@ -83,77 +83,77 @@ Initializes mono
     * ```mono``` "MonoBehavior": A MonoBehavior that allows for unity functions to be called in this script
 
 <a name="InitDSS"></a>
-#####```public override void``` Init()
+```public override void``` Init()
 Initializes this instance
   * Step-By-Step
     * Finds robot and sets location based on that
 
 <a name="UpdateDSS"></a>
-#####```public override void``` Update()
+```public override void``` Update()
 Updates this instance
   * Step-By-Step
     * Sets the rotation to follow the robot
 
 <a name="EndDSS"></a>
-#####```public override void``` End()
+```public override void``` End()
 Ends this instance
 
 <a name="OrbitState"></a>
-###OrbitState
+OrbitState
 ---
 The class OrbitState manages the view as the camera orbits the robot
 
 <a name="orbitState"></a>
-######```public``` OrbitState(MonoBehavior mono)
+```public``` OrbitState(MonoBehavior mono)
 Initializes mono
   * Parameters
     * ```mono``` "MonoBehavior": A MonoBehavior that allows for unity functions to be called in this script
 
 <a name="InitOS"></a>
-#####```public override void``` Init()
+```public override void``` Init()
 Initializes this instance
   * Step-By-Step
     * Finds robot and sets location based on that
 
 <a name="UpdateOS"></a>
-#####```public override void``` Update()
+```public override void``` Update()
 Updates this instance
   * Step-By-Step
     * Sets rotation to follow robot as well as location
 
 <a name="EndOS"></a>
-#####```public override void``` End()
+```public override void``` End()
 Ends this instance
   * Step-By-Step
     * Finds robot
 
 <a name="rotateXZ"></a>
-#####```Vector3``` rotateXZ(Vector3 vector, Vector3 origin, float theta, float mag)
+```Vector3``` rotateXZ(Vector3 vector, Vector3 origin, float theta, float mag)
 Rotates the camera
   * Step-By-Step
     * Uses robot to find the direction of the robot and then find the direction using a normalized Vector3
 
 <a name="FreeroamState"></a>
-###FreeroamState
+FreeroamState
 ---
 The class FreeroamState manages the view as a first person camera moving around the scene
 
 <a name="freeroamState"></a>
-######```public``` FreeRoamState(MonoBehavior mono)
+```public``` FreeRoamState(MonoBehavior mono)
 Initializes mono
   * Parameters
     * ```mono``` "MonoBehavior": A MonoBehavior that allows for unity functions to be called in this script
 
 <a name="InitFS"></a>
-#####```public override void``` Init()
+```public override void``` Init()
 Initializes this instance
 
 <a name="UpdateFS"></a>
-#####```public override void``` Update()
+```public override void``` Update()
 Updates this instance
   * Step-By-Step
     * Checks for user input and then has actions performed
 
 <a name="EndFS"></a>
-#####```public override void``` End()
+```public override void``` End()
 Ends this instance
