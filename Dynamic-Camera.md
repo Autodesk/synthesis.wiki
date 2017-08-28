@@ -28,12 +28,12 @@
       25. [Update()](#UpdateFS)
       26. [End()](#EndFS)
 
-#DynamicCamera
+DynamicCamera
 ---
 The class DynamicCamera is the class that manages the different views while in-simulation
 
 <a name="CameraState"></a>
-###CameraState
+CameraState
 ---
 The class CameraState is an abstract class used for making the different views in the simulation
 
