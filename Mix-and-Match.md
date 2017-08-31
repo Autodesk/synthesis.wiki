@@ -97,4 +97,4 @@ The structure for the UI may need to be changed for this.
 Ultimately, to get people to actually use this feature, there should be a wide variety of parts (drive bases, wheels, manipulators) for them to choose from. 
 
 ### Allow users to load their own parts into the simulator
-For this to work properly, users must configure their parts correctly (i.e., centered on the origin) or the simulator must do so. 
+For this to work properly, users must configure their parts correctly (i.e., centered on the origin) or the simulator must be able to adjust accordingly.
