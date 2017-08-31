@@ -43,10 +43,10 @@ MixAndMatchMode.cs
 There is a region called “Presets”. Robot.cs is responsible for loading all preset objects from the list, itemDB.xmlList. It also handles adding and deleting presets.
 
 ### How robots are loaded
-## RobotTypeManager
+*RobotTypeManager*
 RobotTypeManager.cs is a static class used to temporarily store information about the robot selected that transfers over scenes. When the user is selecting a robot from the MainMenu scene, properties of RobotTypeManager.cs are set. When the robot is loaded in Scene, those properties are read. When a robot is added or changed, RobotTypeManager properties are changed for the new robot.
 
-##MainState.cs
+*MainState.cs*
 When the robot is first loaded into the scene, `Start()` is called.
 Loads the robot:   
 ` if (!LoadRobot(PlayerPrefs.GetString("simSelectedRobot"), RobotTypeManager.IsMixAndMatch))` 
@@ -57,7 +57,7 @@ Loads the manipulator:
                 Debug.Log(InitiateManipulator(RobotTypeManager.ManipulatorPath) ? "Load manipulator success" : "Load manipulator failed");
             }`
 
-##InitializeRobot(string directory, MainState source) in Robot.cs
+*InitializeRobot(string directory, MainState source) in Robot.cs*
 Sets robot properties by reading in variables from RobotTypeManager.
 Deletes nodes and sensors from the old robot is there is one.
 Loads node and skeleton data.
@@ -71,7 +71,7 @@ If the user is not in MaM or the robot is mecanum:
 
 InitiateManipulator and creates a joint to attach its node_0 to the robot base’s node_0.
 
-##Position
+*Position*
 Some drive bases have lower or higher RobotStartPosition than the top of the platform for the mix and match robots. When you load robots with a manipulator, the manipulator either appears to be floating or sinking through the bottom of the robot. This is solved by creating a .txt file storing the X, Y, and Z offset for a manipulator to compensate for the drive base. For an example, (if you have Synthesis installed) go to Synthesis > MixAndMatch > DriveBases > SyntheSwerve > position.txt. The first line is the X, second line is the Y and third line is the Z offset. If a DriveBase is missing the position.txt file, the offset will default to Vector3.zero. 
 
 ### Scrolling
