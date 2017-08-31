@@ -86,9 +86,12 @@ Make sure the “Add Robot” button is tethered to `MixAndMatchMode.AddMaMClick
 
 Make sure the “Next” button on the Mix And Match Panel is tethered to `MixAndMatchMode.ChangeOrAddMaMRobot`. The script should be attached to the MixAndMatchModeScript.
 
-##Future Improvements
-###Custom radius 
+## Future Improvements  
+### Custom radius  
 Allow the user to input a radius for a wheel from the mix and match mode panel.
 
-###Easier way to add more parts
-The structure for UI may need to be changed for this.
+### Easier way to add more parts  
+The structure for the UI may need to be changed for this.
+
+### Add parts
+Ultimately, to get people to actually use this feature, there should be a wide variety of parts (drive bases, wheels, manipulators) for them to choose from. 
