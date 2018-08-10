@@ -60,6 +60,28 @@ public enum SensorConnectionType : byte
 }
 ```
 
+### Drive Wheel Types
+```
+public enum WheelType : byte
+{
+    NOT_A_WHEEL = 0,
+    NORMAL = 1, //As in, not omni or mecanum.
+    OMNI = 2,
+    MECANUM = 3
+}
+```
+
+### Wheel Friction Levels
+
+```
+public enum FrictionLevel : byte
+{
+    HIGH = 0,
+    MEDIUM = 1,
+    LOW = 2
+}
+```
+
 ### PhysicsGroup Collision Types
 ```
 public enum PhysicsGroupCollisionType: byte
