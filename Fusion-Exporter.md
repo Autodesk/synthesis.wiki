@@ -1,4 +1,3 @@
-# Fusion Exporter
 ## Overview
 The Synthesis Add-In for Fusion 360 allows users to export robot models that were created in Fusion to Synthesis. It consists of a few distinct parts. The Exporter class is the highest level class in the Fusion exporter. It manages the saving and loading of configuration data, as well as setting up the robot exporting process. Below the Exporter class are the AddIn and Data folders. The classes inside AddIn primarily manage the user interface. The Data folder contains the data structures used to define robots.
 
