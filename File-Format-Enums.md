@@ -2,6 +2,7 @@
 ```
 public enum SkeletalJointType : byte
 {
+    DEFAULT = 0,
     ROTATIONAL = 1,
     LINEAR = 2,
     PLANAR = 3,
@@ -19,7 +20,8 @@ public enum JointDriverType : byte
     WORM_SCREW = 3,
     BUMPER_PNEUMATIC = 4,
     RELAY_PNEUMATIC = 5,
-    DUAL_MOTOR = 6
+    DUAL_MOTOR = 6,
+    ELEVATOR = 7
 }
 ```
 
@@ -28,17 +30,33 @@ public enum JointDriverType : byte
 public enum JointDriverMetaType : byte
 {
     WHEEL_DRIVER_META = 0,
-    PNEUMATIC_DRIVER_META = 1
+    PNEUMATIC_DRIVER_META = 1,
+    ELEVATOR_DRIVER_META = 1
 }
 ```
 
 ### Robot Sensors Types
 ```
-public enum RobotSensorType : byte
+ublic enum RobotSensorType : byte
 {
-    LIMIT = 0,
-    ENCODER = 1,
-    POTENTIOMETER = 2
+    ENCODER = 0,
+    LIMIT = 1,
+    POTENTIOMETER = 2,
+    LIMIT_HALL = 3,
+    ACCELEROMETER = 4,
+    MAGNETOMETER = 5,
+    GYRO = 6
+}
+```
+
+### Robot Sensors Connection Types
+```
+public enum SensorConnectionType : byte
+{
+    DIO = 0,
+    ANALOG = 1,
+    SPI = 2,
+    I2C = 3,
 }
 ```
 
