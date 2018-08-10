@@ -2,7 +2,7 @@ In the past, the BXDJ file format has been binary.  While binary files are great
 
 ## BXDJ File Format Specification
 
-Here's the XSD for the current BXDJ file format (v.2.0.0):
+Here's the XSD for the current BXDJ file format (v 4.0.0):
 
 ```
         <xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'>
