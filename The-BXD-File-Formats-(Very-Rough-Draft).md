@@ -19,11 +19,14 @@ As in the BXDA file, the BXDJ file begins with a version number. Following that,
     * JointDriver specific data that varies based on the kind of Joint it is (thats where the above). Typically, this is position and limit data. If you wish to know more the specifics, examine the source code for the desired joint driver.
 After this, the BXDJ file contains a integer indicating the number of JointDrivers in the skeleton. In order for a robot to function however, more data is needed, so the BXDJ will contain the following data for each joint driver:
 * DriveType (stored as a byte)
-* Port A (a PWM/Solenoid Value that is referenced to make the JointDriver do something)
-* Port B (a second port used for solenoids, because solenoids have two air inputs)
+* Port 1 (a PWM/Solenoid Value that is referenced to make the JointDriver do something)
+* Port 2 (a second port used for solenoids, because solenoids have two air inputs)
 * Lower Limit (values that can be used to define things like piston forward/reversed positions)
 * Upper Limit (see above)
 * JointDriver meta information that is again, joint specific. At the moment, there is only wheel specific meta data.
+* SensorPortNumberA (port a sensor is plugged into)
+* SensorPortNumberB (the second port a sensor is plugged into, for encoders)
+* SensorConvserionFactor (a generic conversion factor used to adapt sensors to the simulator, CPR in encoders)
 
 
 ###BXDF
