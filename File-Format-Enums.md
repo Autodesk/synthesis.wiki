@@ -11,6 +11,17 @@ public enum SkeletalJointType : byte
 }
 ```
 
+
+### Drive Train Types
+```
+public enum DriveTrainType
+    {
+        NONE = 0,
+        TANK = 1,
+        H_DRIVE = 2,
+        CUSTOM = 3
+    }
+```
 ### Joint Driver Types
 ```
 public enum JointDriverType : byte
