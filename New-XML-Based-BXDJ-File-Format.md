@@ -316,179 +316,142 @@ Here's an example of what the new BXDJ file itself looks like:
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
-<BXDJ Version="2.0.0">
-  <Node GUID="f1225b7a-180e-456b-88d1-7315b0086001">
+<BXDJ Version="4.0.0">
+  <Node GUID="c3bb1b94-dad8-4a8c-aa67-9c09eb9379c1">
     <ParentID>-1</ParentID>
     <ModelFileName>node_0.bxda</ModelFileName>
-    <ModelID>_weldbead:1-_-chassiselectronicspanelback-_-chassiselectronicspanelfront-_-cimpleboxofficial:1-_-cimpleboxofficial:2-_-frame-_-wheelblock:1-_-wheelblock:2-_-wheelblock:3-_-wheelblock:4-_-wheelblock:5-_-wheelblock:6-_-</ModelID>
+    <ModelID>Drive Train Assembly1:1-_-elevator 1.0:1-_-wing assmebly 1:1</ModelID>
   </Node>
-  <Node GUID="73e3566d-0605-4508-bdb0-40ea17a0cf76">
+  <Node GUID="656328ff-7fa7-4d66-8006-8113ca60b0bb">
     <ParentID>0</ParentID>
     <ModelFileName>node_1.bxda</ModelFileName>
-    <ModelID>andymarkwheel:5-_-</ModelID>
-    <RotationalJoint>
+    <ModelID>second stage:1</ModelID>
+    <LinearJoint>
       <BXDVector3 VectorID="BasePoint">
-        <X>-7.4402</X>
-        <Y>-5.2027</Y>
-        <Z>-20.2500</Z>
+        <X>16.4087</X>
+        <Y>131.5182</Y>
+        <Z>-20.1825</Z>
       </BXDVector3>
       <BXDVector3 VectorID="Axis">
         <X>0.0000</X>
-        <Y>0.0000</Y>
-        <Z>-1.0000</Z>
+        <Y>1.0000</Y>
+        <Z>0.0000</Z>
       </BXDVector3>
-      <CurrentAngularPosition>0.9177</CurrentAngularPosition>
-    </RotationalJoint>
+      <LinearLowLimit>-97.7468</LinearLowLimit>
+      <LinearUpperLimit>-1.4046</LinearUpperLimit>
+      <CurrentLinearPosition>-97.7468</CurrentLinearPosition>
+    </LinearJoint>
     <JointDriver>
-      <DriveType>MOTOR</DriveType>
-      <PortA>1</PortA>
-      <PortB>1</PortB>
-      <LowerLimit>-100.0000</LowerLimit>
-      <UpperLimit>-100.0000</UpperLimit>
+      <DriveType>ELEVATOR</DriveType>
+      <Port1>3</Port1>
+      <Port2>2</Port2>
+      <InputGear>1</InputGear>
+      <OutputGear>1</OutputGear>
+      <LowerLimit>0.0000</LowerLimit>
+      <UpperLimit>0.0000</UpperLimit>
       <SignalType>PWM</SignalType>
-      <WheelDriverMeta DriverMetaID="0">
-        <WheelType>NORMAL</WheelType>
-        <WheelRadius>5.0932</WheelRadius>
-        <WheelWidth>1.7484</WheelWidth>
-        <BXDVector3 VectorID="WheelCenter">
-          <X>-7.4366</X>
-          <Y>-5.1790</Y>
-          <Z>-22.2524</Z>
-        </BXDVector3>
-        <ForwardAsympSlip>1.5000</ForwardAsympSlip>
-        <ForwardAsympValue>5.0000</ForwardAsympValue>
-        <ForwardExtremeSlip>1.0000</ForwardExtremeSlip>
-        <ForwardExtremeValue>7.0000</ForwardExtremeValue>
-        <SideAsympSlip>1.5000</SideAsympSlip>
-        <SideAsympValue>5.0000</SideAsympValue>
-        <SideExtremeSlip>1.0000</SideExtremeSlip>
-        <SideExtremeValue>7.0000</SideExtremeValue>
-        <IsDriveWheel>false</IsDriveWheel>
-      </WheelDriverMeta>
+      <ElevatorDriverMeta DriverMetaID="2">
+        <ElevatorType>NOT_MULTI</ElevatorType>
+      </ElevatorDriverMeta>
     </JointDriver>
   </Node>
-  <Node GUID="cf41b137-6593-46f4-aea7-90b343bde039">
-    <ParentID>0</ParentID>
+  <Node GUID="ef3222d3-82ae-4cf5-b9cd-ebea2dd85bdb">
+    <ParentID>1</ParentID>
     <ModelFileName>node_2.bxda</ModelFileName>
-    <ModelID>andymarkwheel:4-_-</ModelID>
-    <RotationalJoint>
+    <ModelID>carriage assemblie:1</ModelID>
+    <LinearJoint>
       <BXDVector3 VectorID="BasePoint">
-        <X>-40.1902</X>
-        <Y>-5.2027</Y>
-        <Z>-20.2500</Z>
+        <X>14.1862</X>
+        <Y>132.9228</Y>
+        <Z>-20.1825</Z>
       </BXDVector3>
       <BXDVector3 VectorID="Axis">
         <X>0.0000</X>
-        <Y>0.0000</Y>
-        <Z>-1.0000</Z>
+        <Y>1.0000</Y>
+        <Z>0.0000</Z>
       </BXDVector3>
-      <CurrentAngularPosition>1.6492</CurrentAngularPosition>
-    </RotationalJoint>
+      <LinearLowLimit>-61.5620</LinearLowLimit>
+      <LinearUpperLimit>-7.9096</LinearUpperLimit>
+      <CurrentLinearPosition>-61.5620</CurrentLinearPosition>
+    </LinearJoint>
     <JointDriver>
-      <DriveType>MOTOR</DriveType>
-      <PortA>1</PortA>
-      <PortB>1</PortB>
-      <LowerLimit>-100.0000</LowerLimit>
-      <UpperLimit>-100.0000</UpperLimit>
+      <DriveType>ELEVATOR</DriveType>
+      <Port1>3</Port1>
+      <Port2>2</Port2>
+      <InputGear>1</InputGear>
+      <OutputGear>1</OutputGear>
+      <LowerLimit>0.0000</LowerLimit>
+      <UpperLimit>0.0000</UpperLimit>
       <SignalType>PWM</SignalType>
-      <WheelDriverMeta DriverMetaID="0">
-        <WheelType>NORMAL</WheelType>
-        <WheelRadius>5.0932</WheelRadius>
-        <WheelWidth>1.7484</WheelWidth>
-        <BXDVector3 VectorID="WheelCenter">
-          <X>-7.4366</X>
-          <Y>-5.1790</Y>
-          <Z>-22.2524</Z>
-        </BXDVector3>
-        <ForwardAsympSlip>1.5000</ForwardAsympSlip>
-        <ForwardAsympValue>5.0000</ForwardAsympValue>
-        <ForwardExtremeSlip>1.0000</ForwardExtremeSlip>
-        <ForwardExtremeValue>7.0000</ForwardExtremeValue>
-        <SideAsympSlip>1.5000</SideAsympSlip>
-        <SideAsympValue>5.0000</SideAsympValue>
-        <SideExtremeSlip>1.0000</SideExtremeSlip>
-        <SideExtremeValue>7.0000</SideExtremeValue>
-        <IsDriveWheel>false</IsDriveWheel>
-      </WheelDriverMeta>
+      <ElevatorDriverMeta DriverMetaID="2">
+        <ElevatorType>NOT_MULTI</ElevatorType>
+      </ElevatorDriverMeta>
     </JointDriver>
   </Node>
-  <Node GUID="6073e269-729f-4317-a214-3326a9a70a89">
-    <ParentID>0</ParentID>
+  <Node GUID="d032df3b-ef7f-478f-bdf9-2c1dff60e754">
+    <ParentID>2</ParentID>
     <ModelFileName>node_3.bxda</ModelFileName>
-    <ModelID>andymarkwheel:6-_-</ModelID>
+    <ModelID>arm joint:1</ModelID>
     <RotationalJoint>
       <BXDVector3 VectorID="BasePoint">
-        <X>25.3098</X>
-        <Y>-5.2027</Y>
-        <Z>-20.2500</Z>
+        <X>10.0587</X>
+        <Y>62.9788</Y>
+        <Z>-10.0035</Z>
       </BXDVector3>
       <BXDVector3 VectorID="Axis">
-        <X>0.0000</X>
+        <X>1.0000</X>
         <Y>0.0000</Y>
-        <Z>1.0000</Z>
+        <Z>0.0000</Z>
       </BXDVector3>
-      <CurrentAngularPosition>-2.2191</CurrentAngularPosition>
+      <AngularLowLimit>-1.8151</AngularLowLimit>
+      <AngularHighLimit>1.5783</AngularHighLimit>
+      <CurrentAngularPosition>1.5783</CurrentAngularPosition>
     </RotationalJoint>
     <JointDriver>
       <DriveType>MOTOR</DriveType>
-      <PortA>1</PortA>
-      <PortB>1</PortB>
-      <LowerLimit>-100.0000</LowerLimit>
-      <UpperLimit>-100.0000</UpperLimit>
+      <Port1>5</Port1>
+      <Port2>2</Port2>
+      <InputGear>1</InputGear>
+      <OutputGear>1</OutputGear>
+      <LowerLimit>0.0000</LowerLimit>
+      <UpperLimit>0.0000</UpperLimit>
       <SignalType>PWM</SignalType>
-      <WheelDriverMeta DriverMetaID="0">
-        <WheelType>NORMAL</WheelType>
-        <WheelRadius>5.0932</WheelRadius>
-        <WheelWidth>1.7484</WheelWidth>
-        <BXDVector3 VectorID="WheelCenter">
-          <X>-7.4366</X>
-          <Y>-5.1790</Y>
-          <Z>-22.2524</Z>
-        </BXDVector3>
-        <ForwardAsympSlip>1.5000</ForwardAsympSlip>
-        <ForwardAsympValue>5.0000</ForwardAsympValue>
-        <ForwardExtremeSlip>1.0000</ForwardExtremeSlip>
-        <ForwardExtremeValue>7.0000</ForwardExtremeValue>
-        <SideAsympSlip>1.5000</SideAsympSlip>
-        <SideAsympValue>5.0000</SideAsympValue>
-        <SideExtremeSlip>1.0000</SideExtremeSlip>
-        <SideExtremeValue>7.0000</SideExtremeValue>
-        <IsDriveWheel>false</IsDriveWheel>
-      </WheelDriverMeta>
     </JointDriver>
   </Node>
-  <Node GUID="b7b06f7e-a510-4540-9208-5619dfad4c5e">
+  <Node GUID="a3e31798-f9d2-4d8e-96f9-f600173f6363">
     <ParentID>0</ParentID>
     <ModelFileName>node_4.bxda</ModelFileName>
-    <ModelID>andymarkwheel:1-_-</ModelID>
+    <ModelID>5 inch colsons stand in:1</ModelID>
     <RotationalJoint>
       <BXDVector3 VectorID="BasePoint">
-        <X>-40.1902</X>
-        <Y>-5.2027</Y>
-        <Z>20.2500</Z>
+        <X>33.6121</X>
+        <Y>-1.8954</Y>
+        <Z>-0.0213</Z>
       </BXDVector3>
       <BXDVector3 VectorID="Axis">
-        <X>0.0000</X>
+        <X>1.0000</X>
         <Y>0.0000</Y>
-        <Z>-1.0000</Z>
+        <Z>0.0000</Z>
       </BXDVector3>
       <CurrentAngularPosition>0.0000</CurrentAngularPosition>
     </RotationalJoint>
     <JointDriver>
       <DriveType>MOTOR</DriveType>
-      <PortA>2</PortA>
-      <PortB>1</PortB>
-      <LowerLimit>-100.0000</LowerLimit>
-      <UpperLimit>-100.0000</UpperLimit>
+      <Port1>2</Port1>
+      <Port2>0</Port2>
+      <InputGear>1</InputGear>
+      <OutputGear>1</OutputGear>
+      <LowerLimit>0.0000</LowerLimit>
+      <UpperLimit>0.0000</UpperLimit>
       <SignalType>PWM</SignalType>
       <WheelDriverMeta DriverMetaID="0">
         <WheelType>NORMAL</WheelType>
-        <WheelRadius>5.0932</WheelRadius>
-        <WheelWidth>1.7485</WheelWidth>
+        <WheelRadius>6.3402</WheelRadius>
+        <WheelWidth>1.5875</WheelWidth>
         <BXDVector3 VectorID="WheelCenter">
-          <X>-40.1934</X>
-          <Y>-5.1789</Y>
-          <Z>22.2480</Z>
+          <X>29.7627</X>
+          <Y>-1.8954</Y>
+          <Z>-0.0213</Z>
         </BXDVector3>
         <ForwardAsympSlip>1.5000</ForwardAsympSlip>
         <ForwardAsympValue>5.0000</ForwardAsympValue>
@@ -498,42 +461,44 @@ Here's an example of what the new BXDJ file itself looks like:
         <SideAsympValue>5.0000</SideAsympValue>
         <SideExtremeSlip>1.0000</SideExtremeSlip>
         <SideExtremeValue>7.0000</SideExtremeValue>
-        <IsDriveWheel>false</IsDriveWheel>
+        <IsDriveWheel>true</IsDriveWheel>
       </WheelDriverMeta>
     </JointDriver>
   </Node>
-  <Node GUID="81e1f555-33d4-4a07-b5a8-f159ae6e1ea6">
+  <Node GUID="0cd376aa-0515-4efd-a432-2c9c102abb0f">
     <ParentID>0</ParentID>
     <ModelFileName>node_5.bxda</ModelFileName>
-    <ModelID>andymarkwheel:2-_-</ModelID>
+    <ModelID>5 inch colsons stand in:4</ModelID>
     <RotationalJoint>
       <BXDVector3 VectorID="BasePoint">
-        <X>-7.4402</X>
-        <Y>-5.2027</Y>
-        <Z>20.2500</Z>
+        <X>33.6121</X>
+        <Y>-1.8954</Y>
+        <Z>-31.1871</Z>
       </BXDVector3>
       <BXDVector3 VectorID="Axis">
-        <X>0.0000</X>
+        <X>1.0000</X>
         <Y>0.0000</Y>
-        <Z>-1.0000</Z>
+        <Z>0.0000</Z>
       </BXDVector3>
-      <CurrentAngularPosition>-1.3760</CurrentAngularPosition>
+      <CurrentAngularPosition>0.0000</CurrentAngularPosition>
     </RotationalJoint>
     <JointDriver>
       <DriveType>MOTOR</DriveType>
-      <PortA>2</PortA>
-      <PortB>1</PortB>
-      <LowerLimit>-100.0000</LowerLimit>
-      <UpperLimit>-100.0000</UpperLimit>
+      <Port1>2</Port1>
+      <Port2>0</Port2>
+      <InputGear>1</InputGear>
+      <OutputGear>1</OutputGear>
+      <LowerLimit>0.0000</LowerLimit>
+      <UpperLimit>0.0000</UpperLimit>
       <SignalType>PWM</SignalType>
       <WheelDriverMeta DriverMetaID="0">
         <WheelType>NORMAL</WheelType>
-        <WheelRadius>5.0932</WheelRadius>
-        <WheelWidth>1.7485</WheelWidth>
+        <WheelRadius>6.3404</WheelRadius>
+        <WheelWidth>1.5875</WheelWidth>
         <BXDVector3 VectorID="WheelCenter">
-          <X>-40.1934</X>
-          <Y>-5.1789</Y>
-          <Z>22.2480</Z>
+          <X>32.0246</X>
+          <Y>-1.8954</Y>
+          <Z>-31.1871</Z>
         </BXDVector3>
         <ForwardAsympSlip>1.5000</ForwardAsympSlip>
         <ForwardAsympValue>5.0000</ForwardAsympValue>
@@ -543,42 +508,44 @@ Here's an example of what the new BXDJ file itself looks like:
         <SideAsympValue>5.0000</SideAsympValue>
         <SideExtremeSlip>1.0000</SideExtremeSlip>
         <SideExtremeValue>7.0000</SideExtremeValue>
-        <IsDriveWheel>false</IsDriveWheel>
+        <IsDriveWheel>true</IsDriveWheel>
       </WheelDriverMeta>
     </JointDriver>
   </Node>
-  <Node GUID="58edb7da-9148-46ac-b9bb-1f7f79bc8bf4">
+  <Node GUID="260a14b0-a95c-4ce7-b870-f07f7e382c02">
     <ParentID>0</ParentID>
     <ModelFileName>node_6.bxda</ModelFileName>
-    <ModelID>andymarkwheel:3-_-</ModelID>
+    <ModelID>5 inch colsons stand in:5</ModelID>
     <RotationalJoint>
       <BXDVector3 VectorID="BasePoint">
-        <X>25.3098</X>
-        <Y>-5.2027</Y>
-        <Z>20.2500</Z>
+        <X>-30.0225</X>
+        <Y>-1.8954</Y>
+        <Z>-0.0213</Z>
       </BXDVector3>
       <BXDVector3 VectorID="Axis">
-        <X>0.0000</X>
+        <X>1.0000</X>
         <Y>0.0000</Y>
-        <Z>1.0000</Z>
+        <Z>0.0000</Z>
       </BXDVector3>
-      <CurrentAngularPosition>-2.9961</CurrentAngularPosition>
+      <CurrentAngularPosition>0.0000</CurrentAngularPosition>
     </RotationalJoint>
     <JointDriver>
       <DriveType>MOTOR</DriveType>
-      <PortA>2</PortA>
-      <PortB>1</PortB>
-      <LowerLimit>-100.0000</LowerLimit>
-      <UpperLimit>-100.0000</UpperLimit>
+      <Port1>1</Port1>
+      <Port2>0</Port2>
+      <InputGear>1</InputGear>
+      <OutputGear>1</OutputGear>
+      <LowerLimit>0.0000</LowerLimit>
+      <UpperLimit>0.0000</UpperLimit>
       <SignalType>PWM</SignalType>
       <WheelDriverMeta DriverMetaID="0">
         <WheelType>NORMAL</WheelType>
-        <WheelRadius>5.0932</WheelRadius>
-        <WheelWidth>1.7485</WheelWidth>
+        <WheelRadius>6.3404</WheelRadius>
+        <WheelWidth>1.5875</WheelWidth>
         <BXDVector3 VectorID="WheelCenter">
-          <X>-40.1934</X>
-          <Y>-5.1789</Y>
-          <Z>22.2480</Z>
+          <X>-33.8719</X>
+          <Y>-1.8954</Y>
+          <Z>-0.0213</Z>
         </BXDVector3>
         <ForwardAsympSlip>1.5000</ForwardAsympSlip>
         <ForwardAsympValue>5.0000</ForwardAsympValue>
@@ -588,9 +555,151 @@ Here's an example of what the new BXDJ file itself looks like:
         <SideAsympValue>5.0000</SideAsympValue>
         <SideExtremeSlip>1.0000</SideExtremeSlip>
         <SideExtremeValue>7.0000</SideExtremeValue>
-        <IsDriveWheel>false</IsDriveWheel>
+        <IsDriveWheel>true</IsDriveWheel>
       </WheelDriverMeta>
     </JointDriver>
   </Node>
+  <Node GUID="97e18eac-319f-46e8-9c1f-f6558e6d8877">
+    <ParentID>0</ParentID>
+    <ModelFileName>node_7.bxda</ModelFileName>
+    <ModelID>5 inch colsons stand in:6</ModelID>
+    <RotationalJoint>
+      <BXDVector3 VectorID="BasePoint">
+        <X>-33.0147</X>
+        <Y>-1.8954</Y>
+        <Z>-31.1871</Z>
+      </BXDVector3>
+      <BXDVector3 VectorID="Axis">
+        <X>-1.0000</X>
+        <Y>0.0000</Y>
+        <Z>0.0000</Z>
+      </BXDVector3>
+      <CurrentAngularPosition>0.0000</CurrentAngularPosition>
+    </RotationalJoint>
+    <JointDriver>
+      <DriveType>MOTOR</DriveType>
+      <Port1>1</Port1>
+      <Port2>0</Port2>
+      <InputGear>1</InputGear>
+      <OutputGear>1</OutputGear>
+      <LowerLimit>0.0000</LowerLimit>
+      <UpperLimit>0.0000</UpperLimit>
+      <SignalType>PWM</SignalType>
+      <WheelDriverMeta DriverMetaID="0">
+        <WheelType>NORMAL</WheelType>
+        <WheelRadius>6.3404</WheelRadius>
+        <WheelWidth>1.5875</WheelWidth>
+        <BXDVector3 VectorID="WheelCenter">
+          <X>-31.4272</X>
+          <Y>-1.8954</Y>
+          <Z>-31.1871</Z>
+        </BXDVector3>
+        <ForwardAsympSlip>1.5000</ForwardAsympSlip>
+        <ForwardAsympValue>5.0000</ForwardAsympValue>
+        <ForwardExtremeSlip>1.0000</ForwardExtremeSlip>
+        <ForwardExtremeValue>7.0000</ForwardExtremeValue>
+        <SideAsympSlip>1.5000</SideAsympSlip>
+        <SideAsympValue>5.0000</SideAsympValue>
+        <SideExtremeSlip>1.0000</SideExtremeSlip>
+        <SideExtremeValue>7.0000</SideExtremeValue>
+        <IsDriveWheel>true</IsDriveWheel>
+      </WheelDriverMeta>
+    </JointDriver>
+  </Node>
+  <Node GUID="1ffc389c-6a2c-4afc-ad96-82aa679b5683">
+    <ParentID>0</ParentID>
+    <ModelFileName>node_8.bxda</ModelFileName>
+    <ModelID>2 omni:1</ModelID>
+    <RotationalJoint>
+      <BXDVector3 VectorID="BasePoint">
+        <X>-33.0147</X>
+        <Y>-1.8954</Y>
+        <Z>27.9695</Z>
+      </BXDVector3>
+      <BXDVector3 VectorID="Axis">
+        <X>-1.0000</X>
+        <Y>0.0000</Y>
+        <Z>0.0000</Z>
+      </BXDVector3>
+      <CurrentAngularPosition>0.0000</CurrentAngularPosition>
+    </RotationalJoint>
+    <JointDriver>
+      <DriveType>MOTOR</DriveType>
+      <Port1>1</Port1>
+      <Port2>0</Port2>
+      <InputGear>1</InputGear>
+      <OutputGear>1</OutputGear>
+      <LowerLimit>0.0000</LowerLimit>
+      <UpperLimit>0.0000</UpperLimit>
+      <SignalType>PWM</SignalType>
+      <WheelDriverMeta DriverMetaID="0">
+        <WheelType>NORMAL</WheelType>
+        <WheelRadius>6.2289</WheelRadius>
+        <WheelWidth>1.9006</WheelWidth>
+        <BXDVector3 VectorID="WheelCenter">
+          <X>-31.5883</X>
+          <Y>-1.8954</Y>
+          <Z>27.9695</Z>
+        </BXDVector3>
+        <ForwardAsympSlip>1.5000</ForwardAsympSlip>
+        <ForwardAsympValue>5.0000</ForwardAsympValue>
+        <ForwardExtremeSlip>1.0000</ForwardExtremeSlip>
+        <ForwardExtremeValue>7.0000</ForwardExtremeValue>
+        <SideAsympSlip>1.5000</SideAsympSlip>
+        <SideAsympValue>5.0000</SideAsympValue>
+        <SideExtremeSlip>1.0000</SideExtremeSlip>
+        <SideExtremeValue>7.0000</SideExtremeValue>
+        <IsDriveWheel>true</IsDriveWheel>
+      </WheelDriverMeta>
+    </JointDriver>
+  </Node>
+  <Node GUID="734ae3a8-11c1-4098-9859-30f3ecdc03ea">
+    <ParentID>0</ParentID>
+    <ModelFileName>node_9.bxda</ModelFileName>
+    <ModelID>2 omni:2</ModelID>
+    <RotationalJoint>
+      <BXDVector3 VectorID="BasePoint">
+        <X>33.6121</X>
+        <Y>-1.8954</Y>
+        <Z>27.9695</Z>
+      </BXDVector3>
+      <BXDVector3 VectorID="Axis">
+        <X>1.0000</X>
+        <Y>0.0000</Y>
+        <Z>0.0000</Z>
+      </BXDVector3>
+      <CurrentAngularPosition>1.3078</CurrentAngularPosition>
+    </RotationalJoint>
+    <JointDriver>
+      <DriveType>MOTOR</DriveType>
+      <Port1>2</Port1>
+      <Port2>0</Port2>
+      <InputGear>1</InputGear>
+      <OutputGear>1</OutputGear>
+      <LowerLimit>0.0000</LowerLimit>
+      <UpperLimit>0.0000</UpperLimit>
+      <SignalType>PWM</SignalType>
+      <WheelDriverMeta DriverMetaID="0">
+        <WheelType>NORMAL</WheelType>
+        <WheelRadius>6.2332</WheelRadius>
+        <WheelWidth>1.8946</WheelWidth>
+        <BXDVector3 VectorID="WheelCenter">
+          <X>32.1869</X>
+          <Y>-1.8955</Y>
+          <Z>27.9696</Z>
+        </BXDVector3>
+        <ForwardAsympSlip>1.5000</ForwardAsympSlip>
+        <ForwardAsympValue>5.0000</ForwardAsympValue>
+        <ForwardExtremeSlip>1.0000</ForwardExtremeSlip>
+        <ForwardExtremeValue>7.0000</ForwardExtremeValue>
+        <SideAsympSlip>1.5000</SideAsympSlip>
+        <SideAsympValue>5.0000</SideAsympValue>
+        <SideExtremeSlip>1.0000</SideExtremeSlip>
+        <SideExtremeValue>7.0000</SideExtremeValue>
+        <IsDriveWheel>true</IsDriveWheel>
+      </WheelDriverMeta>
+    </JointDriver>
+  </Node>
+  <DriveTrainType>TANK</DriveTrainType>
 </BXDJ>
 ```
