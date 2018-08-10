@@ -1,4 +1,4 @@
-Note: This version of the BXDJ file format has been deprecated. The new XML-based version can be found [here](https://git.autodesk.com/BXD/Aardvark/wiki/New-XML-Based-BXDJ-File-Format).
+Note: This version of the BXDJ file format has been deprecated. The new XML-based version can be found [here](https://github.com/Autodesk/synthesis/wik/New-XML-Based-BXDJ-File-Format).
 
 ## The Layout
 - [.....] File Header
