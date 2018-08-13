@@ -18,7 +18,6 @@
 * [File Format Enums](File-Format-Enums)
 * [Implementation into Inventor](Implementation-into-Inventor)
 * [Joint Types](Joint-Types)
-* [The BXD File Formats (Very Rough Draft)](The-BXD-File-Formats-(Very-Rough-Draft))
 * [UTF 8 String Structure](UTF-8-String-Structure)
 * [Fusion Exporter](Fusion-Exporter)
 
