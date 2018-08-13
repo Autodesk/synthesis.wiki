@@ -10,7 +10,7 @@
 * [BXDA Binary Mesh Format](BXDA-Binary-Mesh-Format)
 * [The BXD File Formats](The-BXD-File-Formats)
 * [Legacy BXDF Field Properties Format (Outdated as of 2016)](Legacy-BXDF-Field-Properties-Format-(Outdated-as-of-2016))
-* [BXDJ Binary Skeleton Format(Outdated)](BXDJ-Binary-Skeleton-Format-(Outdated))
+* [Legacy BXDJ Binary Skeleton Format (Outdated as of 2016)](Legacy-BXDJ-Binary-Skeleton-Format-(Outdated-as-of-2016))
 * [BXDM Material Library Format](BXDM-Material-Library-Format)
 * [Field Exporter Documentation](Field-Exporter-Documentation)
 * [File Format Enums](File-Format-Enums)
