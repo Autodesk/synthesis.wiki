@@ -7,7 +7,7 @@
 ## Exporters
 #### Field and Robot Exporters
 * [Home](Exporter_Home)
-* [BXDA Binary Mesh Format](BXDA-Binary-Mesh-Format)
+* [Legacy BXDA Binary Mesh Format (Outdated as of 2016)](Legacy-BXDA-Binary-Mesh-Format-(Outdated-as-of-2016))
 * [The BXD File Formats](The-BXD-File-Formats)
 * [XML Based BXDF File Format](XML-Based-BXDF-File-Format)
 * [XML Based BXDJ File Format](XML-Based-BXDJ-File-Format)
