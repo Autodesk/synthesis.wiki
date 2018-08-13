@@ -13,11 +13,11 @@
 * [XML Based BXDJ File Format](XML-Based-BXDJ-File-Format)
 * [Legacy BXDF Field Properties Format (Outdated as of 2016)](Legacy-BXDF-Field-Properties-Format-(Outdated-as-of-2016))
 * [Legacy BXDJ Binary Skeleton Format (Outdated as of 2016)](Legacy-BXDJ-Binary-Skeleton-Format-(Outdated-as-of-2016))
+* [File Format Enums](File-Format-Enums)
+* [Joint Types](Joint-Types)
 * [BXDM Material Library Format](BXDM-Material-Library-Format)
 * [Field Exporter Documentation](Field-Exporter-Documentation)
-* [File Format Enums](File-Format-Enums)
 * [Implementation into Inventor](Implementation-into-Inventor)
-* [Joint Types](Joint-Types)
 * [UTF 8 String Structure](UTF-8-String-Structure)
 * [Fusion Exporter](Fusion-Exporter)
 
