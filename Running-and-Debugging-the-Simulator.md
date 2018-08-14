@@ -23,4 +23,4 @@ Finally, start the simulator in the editor. When a breakpoint is hit, Visual Stu
 
 ![](images/DebuggingTheSimulator3.PNG)
 
-Now you're ready to continue to the next section: Using GitHub to Submit Your Changes.
+Now you're ready to continue to the next section: [Using GitHub to Submit Your Changes](https://github.com/Autodesk/synthesis/wiki/Using-GitHub-to-Submit-Your-Changes).
