@@ -27,7 +27,7 @@ CAD models, but for the sake of convenience we've provided a few sample robots a
 * [Fields](https://autodesk.box.com/s/kx0sv4i7i4pmsl4rpj9gpk03kq6ynz8k)
 
 You can place these anywhere within your main drive as we have a directory browser within the simulator, but it defaults to
-**documents\synthesis\robots** and **documents\synthesis\fields**, so you might want to place it there for
+**appdata\roaming\synthesis\robots** and **appdata\roaming\synthesis\fields**, so you might want to place it there for
 convenience.
 
 
