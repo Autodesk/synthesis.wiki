@@ -23,4 +23,4 @@ Commit messages should be clear enough to make it easy to look through the commi
 * `Yeet`
 * `Just spilled coffee on my lap and noticed my pet hamster is missing. Let’s call it a night`
 
-Let's continue to the next section: Writing Conventional Simulator Code.
+Let's continue to the next section: [Writing Conventional Simulator Code](https://github.com/Autodesk/synthesis/wiki/Writing-Conventional-Simulator-Code).
