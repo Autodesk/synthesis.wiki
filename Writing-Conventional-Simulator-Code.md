@@ -1,6 +1,6 @@
 ## Writing Conventional Simulator Code
 
-It is common for new Synthesis developers to jump right in to making changes without following conventions used by the rest of the codebase. This section will provide guidance for writing code so that others can’t tell who wrote it purely based on the way it looks.
+It is common for new Synthesis developers to jump right in to making changes without following conventions used by the rest of the codebase. This section will provide guidance for writing code in a way that others can’t identify the author just by the code's style.
 
 ### Naming Conventions
 
