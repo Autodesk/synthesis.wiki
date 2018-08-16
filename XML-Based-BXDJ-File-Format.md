@@ -312,6 +312,9 @@ Here's the XSD for the current BXDJ file format (v 4.0.0):
         </xs:schema>
 ```
 
+The changes in 4.0 were adding a drive train type, renaming the ports to have correct conventions, and adding a better robot sensor format
+The change in 3.0 was adding gear ratios
+
 Here's an example of what the new BXDJ file itself looks like:
 
 ```
