@@ -9,7 +9,7 @@ This guide consists of the following pages:
 * [Running and Debugging the Simulator](https://github.com/Autodesk/synthesis/wiki/Running-and-Debugging-the-Simulator)
 * [Using GitHub to Submit Your Changes](https://github.com/Autodesk/synthesis/wiki/Using-GitHub-to-Submit-Your-Changes)
 * [Writing Conventional Simulator Code](https://github.com/Autodesk/synthesis/wiki/Writing-Conventional-Simulator-Code)
-* Adding a Big Feature to the Simulator
+* [Adding a Big Feature to the Simulator](https://github.com/Autodesk/synthesis/wiki/Adding-a-Big-Feature-to-the-Simulator)
 * Creating User Interfaces for the Simulator
 
 ### Intended Audience
