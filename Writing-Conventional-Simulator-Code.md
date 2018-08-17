@@ -71,3 +71,7 @@ In your Unity `MonoBehaviour` scripts, _never_ implement a constructor. Construc
 #### Be Careful With Inheritance
 
 When deriving from a base class that extends `MonoBehaviour`, be wary that the Unity `MonoBehaviour` methods (like `Start()`, `Update()`, etc.) will be _overridden_ if those methods are implemented in the derived class. To make the base class's `MonoBehaviour` methods behave like `virtual` methods, mark the methods as `virtual` in the base class, and `override` them in the derived class. Don't forget to call `base.[MethodName]()` in the override method in the derived class.
+
+***
+
+To learn how to add big features to the simulator, continue to the [next guide](https://github.com/Autodesk/synthesis/wiki/Adding-a-Big-Feature-to-the-Simulator).
