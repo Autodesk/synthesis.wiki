@@ -1,6 +1,7 @@
 ## Simulator Engine
 #### Unity 5 (current build)
 * [Setup](Simulator-Home)
+* [Getting Started with Synthesis Simulator Development](https://github.com/Autodesk/synthesis/wiki/Getting-Started-with-Synthesis-Simulator-Development)
 * [AuxFunctions](auxFunctions)
 * [Bullet Physics](Bullet-Physics)
 * [Dynamic Camera](Dynamic-Camera)
