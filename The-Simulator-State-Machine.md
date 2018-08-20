@@ -20,9 +20,23 @@ Here is the general lifecycle of a state as it is pushed and popped from a state
 
 ![](images/StateMachineFlow.PNG)
 
-`State`s can implement many methods analogous to `MonoBehaviour` methods, like `Update()`, `LateUpdate()`, `FixedUpdate()`, and `OnGUI()`. `Awake()` and `Start()` are similar to the `Awake()` and `Start()` `MonoBehaviour` methods respectively, but with some notable differences. The `Awake()` method is called just _after_ the state becomes the new "active" state in a `StateMachine`, but just _before_ objects linked to the state are enabled (we'll cover object linking in the next section). The `Start()` method is called just _after_ objects linked to the state are enabled. Generally, the `Awake()` method is used to initialize simple class fields or properties (like a constructor), while the `Start()` method handles any initialization regarding objects linked to the state.
+`State`s can implement many methods analogous to `MonoBehaviour` methods, like `Update()`, `LateUpdate()`, `FixedUpdate()`, and `OnGUI()`. `Awake()` and `Start()` are similar to the `Awake()` and `Start()` `MonoBehaviour` methods respectively, but with some notable differences. The `Awake()` method is called just _after_ the state becomes the new "active" state in a `StateMachine`, but just _before_ objects linked to the state are enabled (we'll cover object linking in a later section). The `Start()` method is called just _after_ objects linked to the state are enabled. Generally, the `Awake()` method is used to initialize simple class fields or properties (like a constructor), while the `Start()` method handles any initialization regarding objects linked to the state.
 
 **Note**: Unlike `MonoBehaviour` scripts, you _can_ implement constructors in `State`s. Just remember that the constructor will be called once when the state is created, but will not be called again when the state is pushed to a `StateMachine`. Also note that the `State`'s `StateMachine` property will be `null` in the constructor, since the `State` does not have a `StateMachine` running it yet. Save initialization that requires the `StateMachine` for the `Awake()` or `Start()` methods.
+
+### Changing States
+
+There are three methods used for changing a `StateMachine`'s active state:
+
+* `void StateMachine.PushState(State state)`
+* `bool StateMachine.PopState()`
+* `void StateMachine.ChangeState(State state, bool hardReset = true)`
+
+`PushState()` simply pushes the given state onto the `StateMachine`'s stack, disabling the currently active state if it exists.
+
+`PopState()` pops the active state off the `StateMachine`'s stack, re-enabling the new topmost state if it exists. If the `StateMachine` has no states in its stack, then `PopState()` returns false. Otherwise, `true` is returned.
+
+`ChangeState()` is used to replace one or more states with the state provided. If the `hardReset` state is left to its default value `true`, then all states on the `StateMachine`'s stack will be popped and the given state will be pushed. If `hardReset` is changed to `false`, then the given state will become a drop-in replacement for the active state, if it exists, without temporarily enabling any states lower on the stack.
 
 ### Object Linking
 
