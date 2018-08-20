@@ -1,3 +1,6 @@
+## *DEPRECATED*
+
+
 **NOTE this library is being deprecated this year.**
 
 the bxd team is planning to write a custom version of the wpilib hal layer.
