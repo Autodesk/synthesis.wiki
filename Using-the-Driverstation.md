@@ -1,3 +1,5 @@
+## *DEPRECATED*
+
 # Driver Station Tutorial:
 ## This is a step by step process in order to get the 2015 NI Driver Station for FIRST Robotics to work directly with our simulator. 
 **Notice: The process is different for the different versions of windows so please pay close attention to the version details.**
