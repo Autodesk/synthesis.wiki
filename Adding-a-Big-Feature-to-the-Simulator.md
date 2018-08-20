@@ -28,4 +28,4 @@ As you’re developing your feature, take occasional breaks to test your code th
 
 ### Building User Interfaces
 
-User interface implementation is a large topic to cover, so it will be explained in full detail in the next section.
+User interface implementation is a large topic to cover, so it will be explained in full detail in the next section (coming soon).
