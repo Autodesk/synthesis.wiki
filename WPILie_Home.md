@@ -1,3 +1,5 @@
+## *DEPRECATED*
+
 ## Welcome to the Aardvark-WPILie wiki!
 
 This repository is dedicated to the development of an unofficial version of the WPI Library that is used in the 2015 season to compile robot source code. The reason we are remaking it is for Synthesis 3.0 implementation into the bullet engine without having to simulate the entire FPGA.
