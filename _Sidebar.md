@@ -23,18 +23,6 @@
 * [Fusion Exporter](Fusion-Exporter)
 
 ## Emulator
-#### Fake-WPILib
-* [Fake Robot Implementation](Fake-Robot-Implementation)
-* [Hal layer implementation](Hal-layer-implementation)
-* [Notes](Notes)
-* [Using Emulated WPILib](Using-Emulated-WPILib)
-
-#### WPILie
-* [Home](WPILie_Home)
-* [Big Picture Solutions](Big-Picture-Solutions)
-* [How to compile your Robot code](How-to-compile-your-robot-code)
-* [Kickstart](Kickstart)
-* [Using the Driverstation](Using-the-Driverstation)
 
 #### HEL
 * [Home](QEMU_Home)
