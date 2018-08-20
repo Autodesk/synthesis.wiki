@@ -1,3 +1,5 @@
+## *DEPRECATED*
+
 # How to compile your C++ code:
 ### Requirements:
 * Microsoft Visual Studio
