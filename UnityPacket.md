@@ -1,3 +1,5 @@
+## *DEPRECATED*
+
 * **Start()** - Initializes the server and client threads for WPI communication.
     * It first starts the threads without a bind function.
     * A temporary boolean, which tells the server when to bind on the second iteration, is then set (to true).
