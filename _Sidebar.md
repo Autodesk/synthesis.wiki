@@ -36,6 +36,5 @@
 * [Kickstart](Kickstart)
 * [Using the Driverstation](Using-the-Driverstation)
 
-#### HEL -> QEMU
-* Currently in intense development
+#### HEL
 * [Home](QEMU_Home)
