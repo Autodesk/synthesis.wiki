@@ -27,5 +27,3 @@ Properly name your commit in a short line that will inform the user on the small
     Good example: Fixed problem with try catch not returning exception.
 
     Bad example: Actually RIP HEL
-
-![commitmeme](https://cloud.githubusercontent.com/assets/6741771/17594217/557d9aa8-5f9d-11e6-9c91-23a88c113f3a.jpg) 
