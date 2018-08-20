@@ -10,7 +10,7 @@ This guide consists of the following pages:
 * [Using GitHub to Submit Your Changes](https://github.com/Autodesk/synthesis/wiki/Using-GitHub-to-Submit-Your-Changes)
 * [Writing Conventional Simulator Code](https://github.com/Autodesk/synthesis/wiki/Writing-Conventional-Simulator-Code)
 * [Adding a Big Feature to the Simulator](https://github.com/Autodesk/synthesis/wiki/Adding-a-Big-Feature-to-the-Simulator)
-* Creating User Interfaces for the Simulator
+* Creating User Interfaces for the Simulator (coming soon)
 
 ### Intended Audience
 This guide is intended for both Synthesis interns and those who simply have an interest in contributing to the development of the simulator. This document assumes that the reader already has some experience in programming but is not necessarily an expert with C# or Unity development. However, the intention of this guide is not to teach the reader how to write C# or Unity code, but to provide a set of smaller specifications to help the developer write code the way it’s supposed to be done specifically for the simulator.
