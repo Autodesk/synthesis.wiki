@@ -1,3 +1,5 @@
+### *DEPRECATED*
+
 The fake robot implementation consists of three main components.  The first of these is the fake FPGA implementation that allows the user's program to communicate with a virtual FPGA, which provides a way for the emulator to determine the current output values, and also feed the program input values.  The second component is the fake robot to driver station network communication layer.  This serves to make the emulated robot appear like a real robot to the driver station, and visa-versa.  The last component is the state network, which allows the emulator to sync its current state with an external program (such as the Aardvark Game Simulator)
 
 #### Fake FPGA
