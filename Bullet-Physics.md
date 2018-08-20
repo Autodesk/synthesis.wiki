@@ -1,6 +1,6 @@
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Bullet_Physics_Logo.svg/1024px-Bullet_Physics_Logo.svg.png)
 
-####Why Bullet Physics?
+#### Why Bullet Physics?
 We chose to use a .NET wrapper for the Bullet Physics engine, BulletSharp, because of its soft-body and rigid-body dynamics capabilities, material realism, and increased access and control for developers.  Bullet Physics includes discrete and continuous collision detection, raycasting, and advanced meshes such as convex hull, non-convex, and triangulation.
 
 A comparison between our current physics engine and Bullet Physics can be found [here](http://i.imgur.com/hMQHPKd.gif)
