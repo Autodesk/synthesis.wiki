@@ -1,3 +1,6 @@
+## *DEPRECATED*
+
+
 ***
 ## Overview
 The general process for using the emulated WPILib is to add the library to your application, then initialize the simulator.
