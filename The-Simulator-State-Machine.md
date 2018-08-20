@@ -22,10 +22,26 @@ Here is the general lifecycle of a state as it is pushed and popped from a state
 
 `State`s can implement many methods analogous to `MonoBehaviour` methods, like `Update()`, `LateUpdate()`, `FixedUpdate()`, and `OnGUI()`. `Awake()` and `Start()` are similar to the `Awake()` and `Start()` `MonoBehaviour` methods respectively, but with some notable differences. The `Awake()` method is called just _after_ the state becomes the new "active" state in a `StateMachine`, but just _before_ objects linked to the state are enabled (we'll cover object linking in the next section). The `Start()` method is called just _after_ objects linked to the state are enabled. Generally, the `Awake()` method is used to initialize simple class fields or properties (like a constructor), while the `Start()` method handles any initialization regarding objects linked to the state.
 
-Note: Unlike `MonoBehaviour` scripts, you _can_ implement constructors in `State`s. Just remember that the constructor will be called once when the state is created, but will not be called again when the state is pushed to a `StateMachine`. Also note that the `State`'s `StateMachine` property will be `null` in the constructor, since the `State` does not have a `StateMachine` running it yet. Save initialization that requires the `StateMachine` for the `Awake()` or `Start()` methods.
+**Note**: Unlike `MonoBehaviour` scripts, you _can_ implement constructors in `State`s. Just remember that the constructor will be called once when the state is created, but will not be called again when the state is pushed to a `StateMachine`. Also note that the `State`'s `StateMachine` property will be `null` in the constructor, since the `State` does not have a `StateMachine` running it yet. Save initialization that requires the `StateMachine` for the `Awake()` or `Start()` methods.
 
 ### Object Linking
 
 If you want a `GameObject` or `MonoBehaviour` script to become enabled and disabled with a specific `State`, it is possible to link the `GameObject` or `MonoBehaviour` to the desired state. This is possible via the `StateMachine.Link<T>()` method.
+
+Let's analyze the two overloads for the `Link<T>()` method:
+
+* `void StateMachine.Link<T>(Behaviour behaviour, bool enabledByDefault = true, bool useStrictLinking = true) where T : State`
+* `void StateMachine.Link<T>(GameObject gameObject, bool enabledByDefault = true, bool useStrictLinking = true) where T : State`
+
+The only difference between these two method signatures is the first parameter; the first overload takes a `Behaviour`, and second takes a `GameObject`. The first overload would be used when linking a specific _component_ of a `GameObject` to the given type of `State`. This is useful if you want a `GameObject` to stay enabled between multiple states, but want parts of its functionality change from state to state. The second overload would be used if you want a `GameObject` to stay enabled only during the lifetime of the state to which it is linked. Keep in mind that when a `GameObject` is disabled, all of its children are disabled as well, so you don't have to worry about manually linking all the children of an already-linked parent `GameObject`.
+
+The second parameter for the `Link<T>()` method, `enabledByDefault`, indicates if the linked object should be initially enabled when its linked state becomes active. If this parameter is specified as `false`, then the linked object will not get automatically enabled when its state becomes active.
+
+**Important**: The `enabledByDefault` parameter only specifies the initial "enabled" status of the linked object. The `StateMachine` preserves each object's "enabled" status as their state gets paused and reactivated. For example, if an object was linked to a state with 'enabledByDefault' set to `false`, but was re-enabled before a different state became active, then the linked object will become re-enabled when its state becomes active again to restore its last "enabled" status.
+
+The third and final parameter, `useStrictLinking`, is rarely changed from its default value, but is included to provide functionality for specific edge situations. When this value is changed to `false`, the linked object will preserve its 
+"enabled" status if another state is pushed on top of its linked state, but will become disabled after its linked state gets popped from its `StateMachine`. The usefulness of this parameter is best described by a theoretical situation:
+
+Suppose `GameObject A` is a parent of `GameObject B`. `A` is linked to a `State state1`, while `B` is linked to a `State state2`. Suppose both `state1` and `state2` use the same `StateMachine`. If `state2` is pushed on top of `state1`, then `A` will become disabled and `B` will become enabled. However, since `B` is a child of `A`, `B` will inherit the "enabled" state of `A`, and will therefore stay disabled, even though `B` was supposed to be enabled with `state2`. Sometimes this behavior is desired, but that often isn't the case (especially in user interfaces). By linking `A` with `useStrictLinking` set to `false`, `A` will stay enabled even if another state (like `state2`) is pushed on top of `state1`. Thus, `B` will become enabled and disabled with `state2`, as intended.
 
 [This page is a work in progress]
