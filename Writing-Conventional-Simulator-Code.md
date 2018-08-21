@@ -6,7 +6,7 @@ It is common for new Synthesis developers to jump right in to making changes wit
 
 It is a common mistake for non-C# programmers to use Java or C++ conventions in the code they write for the simulator. If you are not completely familiar with C# naming conventions, please click [here](https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/naming-guidelines).
 
-Additional note: Please be sure to use professional variable names. Don’t make any intentional puns or jokes, and don’t use silly variable names like `joe` or `swagMoney`.
+**Additional note**: Please be sure to use professional variable names. Don’t make any intentional puns or jokes, and don’t use silly variable names like `joe` or `swagMoney`.
 
 ### Namespaces
 
