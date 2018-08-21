@@ -72,6 +72,16 @@ In your Unity `MonoBehaviour` scripts, _never_ implement a constructor. Construc
 
 When deriving from a base class that extends `MonoBehaviour`, be wary that the Unity `MonoBehaviour` methods (like `Start()`, `Update()`, etc.) will be _overridden_ if those methods are implemented in the derived class. To make the base class's `MonoBehaviour` methods behave like `virtual` methods, mark the methods as `virtual` in the base class, and `override` them in the derived class. Don't forget to call `base.[MethodName]()` in the override method in the derived class.
 
+#### Don't Throw Everything in Update Methods
+
+To maximize performance in Unity, it is important to avoid running code every frame that only needs to be executed once. For example, it doesn't make sense to reload a texture every `OnGUI()` call. Instead, it would be wise to load the texture in the `Start()` method once and render that loaded texture in `OnGUI()`.
+
+It is especially important to avoid large heap allocations in update methods. When allocating heap memory that becomes unused at the end of each frame, the garbage collector (GC) has to constantly pause the simulator for a short period of time to free the unused memory. If you see frequent lag spikes while using the simulator, the GC is likely the culprit. Any time you create a new array, load a resource, or use the `new` operator to create an instance of a `class`, you are allocating heap memory. It is usually a good idea to move these types of allocations to `Awake()` or `Start()` methods when possible.
+
+**Note**: Using the `new` operator to create `struct` instances allocates stack memory, which is not managed by the garbage collector. So it is acceptable, for example, to create a `new Vector3()` each frame, since `Vector3` is a `struct`.
+
+Unity's profiling tool is very useful for finding out where heap memory is being allocated. To learn how to use Unity's profiling tool, click [here](https://docs.unity3d.com/Manual/ProfilerWindow.html).
+
 ***
 
 To learn how to add big features to the simulator, continue to the [next guide](https://github.com/Autodesk/synthesis/wiki/Adding-a-Big-Feature-to-the-Simulator).
