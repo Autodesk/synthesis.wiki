@@ -1,6 +1,6 @@
 # BXDJ 4.0.0 File Format Specification
 
-## Here's the XSD for the v. 4.0.0 BXDJ file format
+## Here's the XSD for the BXDJ file format
 
 ```
 <xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'>
