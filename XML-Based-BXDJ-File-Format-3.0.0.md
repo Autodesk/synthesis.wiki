@@ -1,4 +1,4 @@
-# BXDJ 4.1.0 File Format Specification
+# BXDJ 3.0.0 File Format Specification
 
 ## Here's the XSD for the BXDJ file format
 
