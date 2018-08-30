@@ -173,7 +173,7 @@ Don't forget to update `LinkPanels()` when you add new `State`s!
 
 Let's create a simple `State` to control the theoretical "Home Screen" of our UI. The home screen will have the following features:
 * The Start button (called "StartButton"), that loads another imaginary state.
-* When the state is pushed more than once, a "Welcome back!" message will appear.
+* When the state is popped and then pushed again, a "Welcome back!" message will appear.
 
 There will also be a global back button (called "BackButton"), not linked to a `State`, that has a callback in MenuUI.cs assigned in the Unity Editor. This is done because the back button functionality is persistent between `State`s; it will always pop the active `State`.
 
