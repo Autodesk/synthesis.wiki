@@ -29,12 +29,12 @@ Here is the general lifecycle of a state as it is pushed and popped from a state
 There are three methods used for changing a `StateMachine`'s active state:
 
 * `void StateMachine.PushState(State state)`
-* `bool StateMachine.PopState()`
+* `State StateMachine.PopState()`
 * `void StateMachine.ChangeState(State state, bool hardReset = true)`
 
 `PushState()` simply pushes the given state onto the `StateMachine`'s stack, disabling the currently active state if it exists.
 
-`PopState()` pops the active state off the `StateMachine`'s stack, re-enabling the new topmost state if it exists. If the `StateMachine` has no states in its stack when `PopState()` is called, then `false` is returned. Otherwise, `true` is returned, indicating that the pop was successful.
+`PopState()` pops the active state off the `StateMachine`'s stack, re-enabling the new topmost state if it exists. If the `StateMachine` has no states in its stack when `PopState()` is called, then `null` is returned. Otherwise, the popped `State` is returned, indicating that the pop was successful.
 
 `ChangeState()` is used to replace one or more states with the state provided. If the `hardReset` argument is left to its default value `true`, then all states on the `StateMachine`'s stack will be popped and the given state will be pushed. If `hardReset` is changed to `false`, then the given state will become a drop-in replacement for the active state, if it exists, without temporarily enabling any states lower on the stack.
 
