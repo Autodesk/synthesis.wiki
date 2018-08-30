@@ -81,7 +81,7 @@ Now, let's create a method to link each panel to their corresponding `State`:
 private void LinkPanels()
 {
     // Add statements like the one below for each GameObject containing a root Panel component.
-    LinkPanel<HomeScreenState>("HomeScreen");
+    LinkPanel<HomeScreenState>("HomeScreenPanel");
 }
 ```
 
@@ -103,7 +103,7 @@ We will soon begin implementing `State` classes for each view in the UI. But fir
 
 `UICallbackManager.RegisterButtonCallbacks(UIStateMachine, gameObject);`
 
-Now, every time a descendant button of `gameObject` is clicked, the `UICallackManager` will call a method in the active `State` running in `UIStateMachine` with the name `On[ButtonName]Clicked()`. If such a method can't be found (either because it's not implemented or due to a misspelling), a warning will be logged in the Unity Console saying so.
+Now, every time a descendant button of `gameObject` is clicked, the `UICallackManager` will call a method in the active `State` running in `UIStateMachine` with the name `On[ButtonName]Clicked()`. If such a method can't be found (either because it's not implemented or due to a misspelling), a warning will be logged in the Unity Console saying so. Note that if a selectable already has a callback assigned in the editor, `UICallbackManager` will skip over the selectable.
 
 **Note:** `UICallbackManager` supports other types of selectables, including toggles and dropdowns. Selectables that can have more than one value (e.g. dropdown options or on/off toggle), the callback in the active state will be called `On[SelectableName]ValueChanged(...)` with the parameter being the new value held by the selectable. If `UICallbackManager` does not support a selectable you're using, it is simple to add such a method to `UICallbackManager`.
 
@@ -149,7 +149,7 @@ public class MenuUI : MonoBehaviour
     private void LinkPanels()
     {
         // Add statements like the one below for each GameObject containing a root Panel component.
-        LinkPanel<HomeScreenState>("HomeScreen");
+        LinkPanel<HomeScreenState>("HomeScreenPanel");
     }
 
     /// <summary>
@@ -168,3 +168,76 @@ public class MenuUI : MonoBehaviour
 ```
 
 Don't forget to update `LinkPanels()` when you add new `State`s!
+
+### Creating a `State` to Implement UI Functionality
+
+Let's create a simple `State` to control the theoretical "Home Screen" of our UI. The home screen will have the following features:
+* The Start button (called "StartButton"), that loads another imaginary state.
+* When the state is pushed more than once, a "Welcome back!" message will appear.
+
+There will also be a global back button (called "BackButton"), not linked to a `State`, that has a callback in MenuUI.cs assigned in the Unity Editor. This is done because the back button functionality is persistent between `State`s; it will always pop the active `State`.
+
+This is a pretty simple set of features, but it covers many of the situations you will run into when implementing a UI.
+
+Since the `HomeScreenState` class is relatively simple, we'll write the entire class, and then the guide will explain its functionality as a whole.
+
+```
+/// <summary>
+/// Controls functionality in the home screen.
+/// </summary>
+public class HomeScreenState : State
+{
+    private bool alreadyLaunched;
+
+    /// <summary>
+    /// Initializes a new <see cref="HomeScreenState"/> instance.
+    /// </summary>
+    public HomeScreenState()
+    {
+        alreadyLaunched = false;
+    }
+
+    /// <summary>
+    /// Displays the welcome back message if this isn't the first time the state has been
+    /// launched.
+    /// </summary>
+    public override void Start()
+    {
+        Auxiliary.FindGameObject("WelcomeBackLabel")?.SetActive(alreadyLaunched);
+        alreadyLaunched = true;
+    }
+
+    /// <summary>
+    /// Pushes the next state when the start button is clicked.
+    /// </summary>
+    public void OnStartButtonClicked()
+    {
+        StateMachine.PushState(new OtherState());
+    }
+}
+```
+
+We'll also add the following method to `MenuUI.cs` and define it as a click callback for "BackButton" in the Unity Editor:
+
+```
+public void PopActiveState()
+{
+    State lastState = UIStateMachine.PopState();
+
+    if (UIStateMachine.CurrentState == null)
+        UIStateMachine.PushState(lastState);
+}
+```
+
+This method will re-launch the last state if it was the last one in the `UIStateMachine`'s stack.
+
+This specific example demonstrates the following:
+* The constructor can be used to implement functionality only run when the state is created for the first time (not when it's popped and added back to a `StateMachine`.
+* Button callbacks can be implemented by creating a method called `On[ButtonName]Clicked()`
+* You can use a combination of classic Unity callbacks and `UICallbackManager` callbacks to get the desired effect.
+
+Of course, this guide can't possibly cover every task, but this should give you a good idea where to go from here. For other specific examples, see the simulator's UI source code.
+
+***
+
+That's it for the series [Getting Started with Synthesis Simulator Development](https://github.com/Autodesk/synthesis/wiki/Getting-Started-with-Synthesis-Simulator-Development)! As stated in the introduction, this guide is subject to change if the source code is redesigned in a way that makes these documents obsolete. Or, if you or other developers have information they think would be useful to other developers, please add it here by all means.
