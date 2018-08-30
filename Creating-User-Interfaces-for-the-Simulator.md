@@ -61,7 +61,7 @@ A few things to take away from this snippet:
 
 #### Linking UI `GameObject`s to `State`s
 
-To allow the `UIStateMachine` to toggle UI controls automatically as the active `State` changes, we need to link UI `GameObject`s to their corresponding `State`s. To link part of the UI to a `State`, we usually link using the `GameObject` containing the top-level `Panel` component. Let's add a method to our script to link such a `GameObject` to the `UIStateMachine`:
+To allow the `UIStateMachine` to toggle UI controls automatically as the active `State` changes, we need to link UI `GameObject`s to their corresponding `State`s. To link part of the UI to a `State`, we usually link using the `GameObject` containing the top-level `Panel` component. Let's add a method to our script to link such a `GameObject`:
 
 ```
 private void LinkPanel<T>(string panelObjectName) where T : State
@@ -81,7 +81,7 @@ Now, let's create a method to link each panel to their corresponding `State`:
 private void LinkPanels()
 {
     // Add statements like the one below for each GameObject containing a root Panel component.
-    // LinkPanel<HomeScreenState>("HomeScreen");
+    LinkPanel<HomeScreenState>("HomeScreen");
 }
 ```
 
@@ -149,7 +149,7 @@ public class MenuUI : MonoBehaviour
     private void LinkPanels()
     {
         // Add statements like the one below for each GameObject containing a root Panel component.
-        // LinkPanel<HomeScreenState>("HomeScreen");
+        LinkPanel<HomeScreenState>("HomeScreen");
     }
 
     /// <summary>
