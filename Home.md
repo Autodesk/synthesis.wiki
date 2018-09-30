@@ -1,4 +1,4 @@
-# <img src="http://bxd.autodesk.com/img/Synthesis_lockup_wiki_banner.png" alt="logo" width="745" height ="100"/>
+# <img src="http://synthesis.autodesk.com/Short_web_banner.png" alt="logo" width="880" height ="89"/>
 
 Synthesis is a robotics simulator designed to help FIRST Robotics teams design, strategize, test, and practice. Teams can import their own robot and field designs or use preexisting ones into the simulator for a variety of uses, including:
 * Testing robot designs
