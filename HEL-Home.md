@@ -29,3 +29,7 @@ Since HEL is a re-implementation of  the Ni FPGA, it has the potential to suppor
 	* Game specific messages
 
 In the future, HEL and the engine will be expanded to support more features.
+
+## Diagnosing and Debugging Issues
+
+Please feel free to use email or our forums to ask us questions, but if interested, here are some tips to help diagnose and debug issues. In the future, a view will be added to Synthesis to see more detailed information on specific RoboRIO states, but for now, users will have to manually watch localhost ports 11000 and 11001 respectively for those inputs and outputs. Scripts that can help accomplish some of these tasks can be found [here](https://github.com/Autodesk/synthesis/tree/master/emulation/hel/scripts); the most helpful of which ([login.sh](https://github.com/Autodesk/synthesis/blob/master/emulation/hel/scripts/login.sh)) allows users to SSH into the virtual machine just like one might with a RoboRIO.
