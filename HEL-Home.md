@@ -11,6 +11,12 @@ FRC user code interfaces with WPILib, which is a high level library built on HAL
 
 Reading into that `RoboRIO` instance, background threads serialize and deserialize data as JSON to communicate with Synthesis's engine over TCP. They update `RoboRIO` with received data such as joystick and encoder inputs while transmitting outputs such as PWM signals to the simulated robot. 
 
+
+| Library               | Supported Version |
+|-----------------------|-------------------|
+| WPILib (Java and C++) | v2019.1.1         |
+| NI Libraries          | v2019-12          |
+
 ## Engine and Exporter Integration
 
 The emulator communicates with the engine over TCP sockets, serializing and deserializing data as JSON. Although HEL may be able to support emulation of a given input or output, it is only valuable if it can interface with the simulation, which can supply the user with feedback on their code and robot designs. Additionally, the engine uses the robot model exported using Synthesis's robot exporter tool for its own simulation and generation and implementation of data used in communication with HEL. In terms of emulation, the robot exporter tool is used to specify which outputs and inputs are attached to which parts of the robot. So as features are added to HEL to interface with robot code, features must also be added to the engine and robot exporter to interface with HEL. 
