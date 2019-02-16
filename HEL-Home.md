@@ -14,7 +14,7 @@ Reading into that `RoboRIO` instance, background threads serialize and deseriali
 
 | Library               | Supported Version |
 |-----------------------|-------------------|
-| WPILib (Java and C++) | v2019.2.1         |
+| WPILib (Java and C++) | v2019.3.2         |
 | NI Libraries          | v2019-12          |
 
 ## Engine and Exporter Integration
