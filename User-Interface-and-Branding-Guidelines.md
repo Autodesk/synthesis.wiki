@@ -2,7 +2,7 @@
 This document provides the current guidelines for the user interface within the simulator. The goal is for the simulator to look and feel similar to Fusion 360.
 
 ## Colors
-Orange ![](https://placehold.it/15/FAA21B/000000?text=+) (`#FAA21B`) is the main accent color and should be used as the highlight color for buttons in the simulator.
+Synthesis Orange ![](https://placehold.it/15/FAA21B/000000?text=+) (`#FAA21B`) is the main accent color and should be used as the highlight color for buttons in the simulator.
 
 White ![](https://placeholder.pics/svg/18/ffffff) (`#ffffff`) should be used for text and icons.
 
