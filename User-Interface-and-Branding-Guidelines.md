@@ -1,5 +1,5 @@
 ## About this page
-This document provides the current guidelines for the user interface within the simulator.
+This document provides the current guidelines for the user interface within the simulator. The goal is for the simulator to look and feel similar to Fusion 360.
 
 ## Colors
 Orange ![](https://placehold.it/15/f18518/000000?text=+) (`#f18518`) is the main accent color and should be used as the highlight color for buttons.
