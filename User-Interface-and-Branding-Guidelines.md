@@ -2,7 +2,7 @@
 This document provides the current guidelines for the user interface within the simulator.
 
 ## Colors
-Orange ![](https://placehold.it/15/f18518/000000?text=+) (`#f18518`) is the main accent color and should be used as the highlight color for buttons
+Orange ![](https://placehold.it/15/f18518/000000?text=+) (`#f18518`) is the main accent color and should be used as the highlight color for buttons.
 
 White ![](https://placeholder.pics/svg/18/ffffff) (`#ffffff`) should be used for text and icons.
 
