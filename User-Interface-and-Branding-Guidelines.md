@@ -14,3 +14,6 @@ Light gray ![](https://placehold.it/15/485365/000000?text=+) (`#485365`) should 
 
 ## Font
 Text in the simulator should be `Artifakt Legend Bold` font.
+
+## Graphics
+Icons should be the same color as the surrounding text (white) and should accompany buttons on the toolbar, dropdowns, and configuration panels.
