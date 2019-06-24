@@ -4,7 +4,7 @@ This document provides the current guidelines for the user interface within the 
 ## Colors
 Orange ![](https://placehold.it/15/f18518/000000?text=+) (`#f18518`) is the main accent color and should be used as the highlight color for buttons.
 
-White ![](https://placeholder.pics/svg/18/ffffff) (`#ffffff`) should be used for text and icons.
+White ![](https://placeholder.pics/svg/18/ffffff) (`#ffffff`) should be used for text and icons in the simulator.
 
 Dark gray ![](https://placehold.it/15/222933/000000?text=+) (`#222933`) should be used for the top bar of windows, the background for the toolbar tabs, and as the background color for sidebars.
 
@@ -13,7 +13,7 @@ Medium gray ![](https://placehold.it/15/3B4453/000000?text=+) (`#3B4453`) should
 Light gray ![](https://placehold.it/15/485365/000000?text=+) (`#485365`) should be used for buttons within windows.
 
 ## Font
-Text in the simulator should be `Artifakt Legend Bold` font.
+Text in the simulator should be `Artifakt Legend Bold` font. Text on branding materials should be `Artifakt Legend` or `Artifakt Legend Bold`.
 
 ## Graphics
 Icons should be the same color as the surrounding text (white) and should accompany buttons on the toolbar, dropdown menus, and configuration panels.
