@@ -8,7 +8,7 @@ White ![](https://placeholder.pics/svg/18/ffffff) (`#ffffff`) should be used for
 
 Dark gray ![](https://placehold.it/15/222933/000000?text=+) (`#222933`) should be used for the top bar of windows, the background for the toolbar tabs, and as the background color for sidebars.
 
-Medium gray ![](https://placehold.it/15/3B4453/000000?text=+) (`#3B4453`) should be used for window backgrounds, toolbar buttons, and buttons not within windows (ex. reset spawnpoint menu, sensor configuration menus).
+Medium gray ![](https://placehold.it/15/3B4453/000000?text=+) (`#3b4453`) should be used for window backgrounds, toolbar buttons, and buttons not within windows (ex. reset spawnpoint menu, sensor configuration menus).
 
 Lighter gray ![](https://placehold.it/15/485365/000000?text=+) (`#485365`) should be used for buttons within windows.
 
