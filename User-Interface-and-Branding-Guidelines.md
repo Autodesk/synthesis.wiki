@@ -13,7 +13,10 @@ Medium gray ![](https://placehold.it/15/3B4453/000000?text=+) (`#3B4453`) should
 Lighter gray ![](https://placehold.it/15/485365/000000?text=+) (`#485365`) should be used for buttons within windows.
 
 ## Font
-Text in the simulator should be `Artifakt Legend Bold` font. Text on branding materials should be `Artifakt Legend` or `Artifakt Legend Bold`.
+Text in the simulator should be `Artifakt Legend Bold` font. Text on branding materials should be `Artifakt Legend` or `Artifakt Element` in accordance with [Autodesk typography guidelines](http://brand.autodesk.com/brand-elements/typography).
 
 ## Graphics
 Icons should be the same color as the surrounding text (white) and should accompany buttons on the toolbar, dropdown menus, and configuration panels.
+
+## Logo
+Usage of the Synthesis logo within Synthesis and on branding materials should follow [Autodesk product identity guidelines](http://brand.autodesk.com/brand-elements/product-identity).
