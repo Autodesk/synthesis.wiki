@@ -10,7 +10,7 @@ Dark gray ![](https://placehold.it/15/222933/000000?text=+) (`#222933`) should b
 
 Medium gray ![](https://placehold.it/15/3B4453/000000?text=+) (`#3B4453`) should be used for window backgrounds, toolbar buttons, and buttons not within windows (ex. reset spawnpoint menu, sensor configuration menus).
 
-Light gray ![](https://placehold.it/15/485365/000000?text=+) (`#485365`) should be used for buttons within windows.
+Lighter gray ![](https://placehold.it/15/485365/000000?text=+) (`#485365`) should be used for buttons within windows.
 
 ## Font
 Text in the simulator should be `Artifakt Legend Bold` font. Text on branding materials should be `Artifakt Legend` or `Artifakt Legend Bold`.
