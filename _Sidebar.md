@@ -20,6 +20,7 @@
 * [BXDM Material Library Format](BXDM-Material-Library-Format)
 * [Field Exporter Documentation](Field-Exporter-Documentation)
 * [Implementation into Inventor](Implementation-into-Inventor)
+* [How-To: Register Inventor Add-ins](https://github.com/Autodesk/synthesis/wiki/How-To:-Register-Inventor-Add-ins)
 * [UTF 8 String Structure](UTF-8-String-Structure)
 * [Fusion Exporter](Fusion-Exporter)
 
