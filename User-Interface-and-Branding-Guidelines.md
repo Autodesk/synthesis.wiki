@@ -1,5 +1,5 @@
 ## About this page
-This document provides the current guidelines for the user interface within the simulator. The goal is for the simulator to look and feel similar to Fusion 360.
+This document provides the current guidelines for the user interface within the simulator. The goal is for the simulator to look and feel similar to Fusion 360 and Inventor.
 
 ## Colors
 Orange ![](https://placehold.it/15/FAA21B/000000?text=+) (`#faa21b`) is the main accent color and should be used as the highlight color for buttons in the simulator.
