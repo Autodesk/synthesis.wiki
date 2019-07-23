@@ -2,7 +2,7 @@
 Before proceeding, please follow the steps described by [this guide](https://github.com/Autodesk/synthesis/wiki/Simulator-Home) if you haven’t already.
 
 ### Running the Simulator
-To run the simulator, launch the Unity project and open `MainMenu.unity`. Then, click the play button to begin running the simulator in the Unity editor.
+To run the simulator, launch the Unity project and open `Scene.unity`. Then, click the play button to begin running the simulator in the Unity editor.
 
 ![](images/RunningTheSimulator.PNG)
 
