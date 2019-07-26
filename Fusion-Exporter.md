@@ -7,7 +7,7 @@ From a user's standpoint, the exporter only consists of three parts:
 * The export configuration palette, and
 * The sensor configuration palette
 
-All of the User Interface is managed by the EUI (Exporter User Interface) class. The file FusionSynthV2.cpp is responsible for handing the creation and destruction of the EUI. Other events are handled by the classes in the CustomHandlers files. These handlers are created and assigned by the EUI.
+All of the User Interface is managed by the EUI (Exporter User Interface) class. The file FusionRobotExporter.cpp is responsible for handing the creation and destruction of the EUI. Other events are handled by the classes in the CustomHandlers files. These handlers are created and assigned by the EUI.
 
 ## Data
 Most of the classes in the exporter are focused on the representation of robots. These classes exist under the "Data" folder. The classes are divided into two namespaces: BXDA and BXDJ. BXDA classes relate to ".bxda" files (meshes), and BXDJ classes relate to ".bxdj" files (robot skeleton).
