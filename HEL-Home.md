@@ -1,31 +1,29 @@
 # FRC Robot Code Emulation
 
 ## Overview
-The emulator is the Synthesis tool designed to help users test their FRC robot code. Users can upload their own user code as the FRCUserProgram they would normally deploy to the RoboRIO. Its communication with hardware will then be redirected to the engine for simulation and testing.
+The emulator is the Synthesis tool designed to help users test their FRC robot code ([Getting started with FRC control system](https://wpilib.screenstepslive.com/s/currentCS "FRC Control System")). Users can upload their own user code as the FRC user programs they would normally deploy to the RoboRIO. Its normal communication with hardware is then redirected to the [engine](https://github.com/Autodesk/synthesis/tree/master/engine "Engine Source") for simulation and testing.
 
-## Hardware Emulation Layer
-The core of Synthesis's emulator is HEL. HEL is a reimplementation of the Ni FPGA which runs on the RoboRIO which runs in an ARM virtual environment rather than the RoboRIO and interfaces with a simulation rather than hardware. This allows robot code to run on users' computers and to communicate with Synthesis. This lower layer of robot code runtime was chosen for re-implementation to enable compatibility across new releases of WPILib and other external solutions. This is a new system that has been integrated into Synthesis, replacing older versions of the emulator such as the HELBuildTool and prior solutions.
+## HEL - Hardware Emulation Layer
+The core of Synthesis's emulator is HEL. HEL is a reimplementation of the NI FPGA, which normally runs on the RoboRIO, that instead runs in an [ARM](https://github.com/Autodesk/synthesis/tree/master/emulation/emulator_building.md "Building the Emulator") or x86 virtual environment and interfaces with a simulation. This allows robot code to run on users' computers as a normal application and to communicates with Synthesis. Emulating this low layer of robot code runtime enables compatibility across new releases of WPILib and other external solutions.
 
+HEL is a re-implementation of the NI FPGA, which normally runs on the RoboRIO. FRC user code interfaces with WPILib, which is a high-level library built on HAL, the RoboRIO's hardware abstraction layer. In turn, HAL is built on the NI FPGA, which interfaces with hardware. NI FPGA code is available as a set of header files, which can be found on GitHub [here](https://github.com/wpilibsuite/ni-libraries). These headers contain pure abstract classes which HEL re-implements using derived classes. Where HAL would calls NI FPGA functions to communicate with hardware, in Synthesis, those calls use HEL functions which to manage emulated RoboRIO state in a Singleton instance. 
 
-FRC user code interfaces with WPILib, which is a high level library built on HAL (the RoboRIO's hardware abstration layer). In turn, HAL is built on the Ni FPGA, which interfaces with hardware. Ni FPGA code is available as a set of header files, which contain pure abstract classes that HEL implements using derived classes. So where HAL calls Ni FPGA functions which normally communicate with hardware, those calls instead use HEL's implementation which communicate with its core, a `RoboRIO` Singleton instance which handles the data. 
+The user program calls functions to set this emulated RoboRIO's outputs, which are then transmitted to the Synthesis engine using [gRPC](https://grpc.io/ "gRPC Home Page"). The engine responds with simulated input values, which are likewise mapped into the emulated RoboRIO. 
 
-Reading into that `RoboRIO` instance, background threads serialize and deserialize data as JSON to communicate with Synthesis's engine over TCP. They update `RoboRIO` with received data such as joystick and encoder inputs while transmitting outputs such as PWM signals to the simulated robot. 
-
-
-| Library                        | Supported Version |
-|--------------------------------|-------------------|
-| WPILib (C++; Java coming soon) | v2019.4.1         |
-| NI Libraries                   | v2019-12          |
+| Library            | Supported Version |
+|--------------------|-------------------|
+| WPILib (C++; Java) | v2019.4.1         |
+| NI Libraries       | v2019-12          |
 
 ## Engine and Exporter Integration
 
-The emulator communicates with the engine over TCP sockets, serializing and deserializing data as JSON. Although HEL may be able to support emulation of a given input or output, it is only valuable if it can interface with the simulation, which can supply the user with feedback on their code and robot designs. Additionally, the engine uses the robot model exported using Synthesis's robot exporter tool for its own simulation and generation and implementation of data used in communication with HEL. In terms of emulation, the robot exporter tool is used to specify which outputs and inputs are attached to which parts of the robot. So as features are added to HEL to interface with robot code, features must also be added to the engine and robot exporter to interface with HEL. 
+Although HEL may support emulation of a given input or output, it must interface with the engine simulation, which uses the user program to control the robot model and emulate RoboRIO inputs. This robot model was generated using Synthesis's [robot exporter tool](../exporters/robot_exporter "Robot Exporter Source"). In terms of emulation, the robot exporter tool is used to specify which inputs and outputs are attached to which parts of the robot. This means that as features are added to HEL, they must must also be added to the engine and robot exporter. 
 
 ## Scope of Emulation and Simulation
 
-Since HEL is a re-implementation of  the Ni FPGA, it has the potential to support all RoboRIO inputs and outputs, including network data from the FRC Driver Station such as alliance station ID. Currently, HEL and the engine support: 
-* Talon SRX and Victor SPX CAN outputs
-* PWM header outputs to motor controllers
+ince HEL is a re-implementation of the NI FPGA, it has the potential to support all RoboRIO inputs and outputs, including network data from the FRC Driver Station such as alliance station ID. Currently, HEL and the engine support: 
+* Talon SRX, Victor SPX, and Spark MAX CAN motor controller outputs
+* PWM header and MXP outputs to motor controllers
 * Gamepad inputs
 * Encoder inputs (drive train encoders only)
 * Match information 
@@ -34,8 +32,18 @@ Since HEL is a re-implementation of  the Ni FPGA, it has the potential to suppor
 	* Enabling/disabling
 	* Game specific messages
 
+In addition, users can view outputs and edit inputs for the following I/O in the Emulation Robot IO Panel:
+* Digital headers and MXP inputs and outputs
+* Analog headers and MXP inputs and outputs
+* Relays
+* The RoboRIO user button 
+
+This panel also gives them access to their user program print-outs.
+
 In the future, HEL and the engine will be expanded to support more features.
 
 ## Diagnosing and Debugging Issues
 
-Please feel free to use email or our forums to ask us questions, but if interested, here are some tips to help diagnose and debug issues. In the future, a view will be added to Synthesis to see more detailed information on specific RoboRIO states, but for now, users will have to manually watch localhost ports 11000 and 11001 respectively for those inputs and outputs. After you use Synthesis to upload and start your robot code, you may have to kill the main Synthesis task in Task Manager (keeping QEMU running) to watch those ports over TCP with a script such as [this](https://github.com/Autodesk/synthesis/blob/master/emulation/hel/scripts/receieve_data.sh). More scripts that can help accomplish some of these tasks can be found [here](https://github.com/Autodesk/synthesis/tree/master/emulation/hel/scripts); the most helpful of which ([login.sh](https://github.com/Autodesk/synthesis/blob/master/emulation/hel/scripts/login.sh)) allows users to SSH into the virtual machine just like one might with a RoboRIO. 
+Please feel free to use email or our forums to ask us questions, but if interested, here are some tips to help diagnose and debug issues. 
+
+The emulation driver station within the emulation tab in Synthesis provides feedback on the various connection statuses to the virtual machine. The robot IO panel also gives users access to the various inputs and outputs HEL supports. Additionally, there are several scripts that can help accomplish some tasks useful in development. They are located [here](https://github.com/Autodesk/synthesis/tree/master/emulation/hel/scripts); the most helpful of which ([login.sh](https://github.com/Autodesk/synthesis/blob/master/emulation/hel/scripts/login.sh)) allows users to SSH into the virtual machine just like one might with a RoboRIO. 
