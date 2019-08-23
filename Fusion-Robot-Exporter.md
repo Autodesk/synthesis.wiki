@@ -27,3 +27,7 @@ Meshes can contain SubMeshes. SubMeshes manage vectors of vertices and surfaces.
 Meshes are generated using the Fusion API, which also provides physics data for each occurrence of a component in Fusion. Physics information is summarized by a Physics object, which is stored by a Mesh object.
 
 BXDA classes are written to binary ".bxda" files. The BinaryWriter class manages the writing of such binary data. Similar to the abstract XmlWritable class, there is also a BinaryWritable class. Classes derived from BinaryWritable can define a custom method of writing their data.
+
+## Autodesk Fusion 360 API Documentation	
+*  [Documentation](https://help.autodesk.com/view/fusion360/ENU/?guid=GUID-7B5A90C8-E94C-48DA-B16B-430729B734DC)	
+*  [Object Model](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/images/Fusion.pdf)
