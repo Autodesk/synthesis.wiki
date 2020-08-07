@@ -20,24 +20,6 @@ Lastly, here is a list of currently supported data types in UI Builder that Synt
 ### Necessary UXML changes
 Due to the nature of how modules operate in Synthesis, there are some minor changes required to successfully add your custom UI to a module.
 
-**Change location of StyleSheet reference** If your UXML uses a StyleSheet, ensure that the reference is moved a level higher for the StyleSheet parser to correctly apply properties to _all_ UXML elements. Otherwise, the parser will not apply any style properties to any elements before its reference. For instance, move the Style reference from:
-
-```
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
-    <ui:VisualElement name="window" class="window" style="width: 500px; height: 400px;">
-        <Style src="/Assets/UI/Window/USS/Window.uss" />
-        <ui:VisualElement name="header" class="window-header-container">
-```
-
-to:
-
-```
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
-    <Style src="/modules/SynthesisCore/UI/uss/Window.uss" />
-    <ui:VisualElement name="window" class="window" style="width: 500px; height: 400px;">
-        <ui:VisualElement name="header" class="window-header-container">
-```
-
 **Update file paths to use relative module paths** When using the UI Builder, the paths generated to reference external files will be relative to a Unity project, not a Synthesis module. For instance, `style="background-image: url(&apos;/Assets/UI/images/test-image.png&apos;);` should have its path changed to something along the lines of `style="background-image: url(&apos;/modules/your_module/UI/images/test-image.png&apos;);`.
 
 ### Adding UI into a module
