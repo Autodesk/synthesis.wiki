@@ -6,7 +6,7 @@
 #### General
 * [Goals](exp-goals)
 * [Overview](exp-overview)
-#### Fusion 360 glTF Exporter]
+#### Fusion 360 glTF Exporter
 * [Overview](fus-gltf-overview)
 * [Getting Started with Development](fus-gltf-getting-started)
 #### Inventor glTF Exporter
