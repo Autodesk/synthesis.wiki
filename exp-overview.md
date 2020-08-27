@@ -9,7 +9,7 @@ In the future, we hope to refine our method of serializing mechanical and physic
 [Google's Protobuf library](https://developers.google.com/protocol-buffers) is used to standardize the JSON serialization of the Synthesis metadata. The proto file defining the standard used for each of the exporters is `gltf_extras.proto`, located in the root exporter directory. After changes have been made, it may be compiled with `compile_gltf_extras.bat` once you have installed the protobuf compiler and added `protoc.exe` to your system path.
 
 ### glTF Synthesis Extras Spec
-_See gltf_extras.proto in the root exporter directory for more details_
+_See gltf_extras.proto in the root exporter directory for more details._
 
 * The root glTF object optionally contains an array called "joints" of proto Joint objects.
 * Some of the glTF "node" objects contain an "uuid" object with a persistent unique id, which are referenced by the proto Joint objects to link components together.
