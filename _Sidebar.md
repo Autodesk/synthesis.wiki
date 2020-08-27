@@ -7,7 +7,6 @@
 #### General
 * [Goals](exp-goals)
 * [Overview](exp-overview)
-* [File Format](exp-format)
 #### Fusion 360 glTF Exporter
 * [Overview](fus-gltf-overview)
 * [Getting Started with Development](fus-gltf-getting-started)
