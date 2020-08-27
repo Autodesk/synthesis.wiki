@@ -60,7 +60,6 @@ _Two cubes parented to each other with a single rotational joint in between._
     ]
   },
   "materials": [
-    {
       ... (not shown)
   ],
   "meshes": [
